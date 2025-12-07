@@ -1,0 +1,401 @@
+﻿@model WebTandV.Models.HomeViewModel
+
+<div class="container">
+
+    <!-- Slider Ảnh -->
+    <div id="mainSlider" class="carousel slide mb-4" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="~/Content/Images/anh-tuyen-dung-dep_012646237.jpg" class="d-block w-100 slider-img" />
+            </div>
+            <div class="carousel-item">
+                <img src="~/Content/Images/anh-thong-tin-tuyen-dung_012646189.jpg" class="d-block w-100 slider-img" />
+            </div>
+            <div class="carousel-item">
+                <img src="~/Content/Images/cach-tuyen-dung-nhan-su-hieu-qua-1.jpg" class="d-block w-100 slider-img" />
+            </div>
+            <div class="carousel-item">
+                <img src="~/Content/Images/tuyen-dung-nhan-su-la-gi.jpg" class="d-block w-100 slider-img" />
+            </div>
+            <div class="carousel-item">
+                <img src="~/Content/Images/tuyen-dung-nhan-su-la-gi (1).jpg" class="d-block w-100 slider-img" />
+            </div>
+            <div class="carousel-item">
+                <img src="~/Content/Images/mau-quy-trinh-tuyen-dung-nhan-su-thumb.jpg" class="d-block w-100 slider-img" />
+            </div>
+            <div class="carousel-item">
+                <img src="~/Content/Images/mau-thong-bao-tuyen-dung-1-500x283.jpg" class="d-block w-100 slider-img" />
+            </div>
+            <div class="carousel-item">
+                <img src="~/Content/Images/pngtree-recruitment-apply-job-hunting-resume-image_8581.jpg" class="d-block w-100 slider-img" />
+            </div>
+        </div>
+        <a class="carousel-control-prev" href="#mainSlider" role="button" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </a>
+        <a class="carousel-control-next" href="#mainSlider" role="button" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </a>
+    </div>
+
+    <!-- Tin tuyển dụng mới nhất -->
+    <div class="card mb-5 p-3 border-primary shadow-sm">
+        <h3 class="mb-3 font-weight-bold">🔹 Tin tuyển dụng mới nhất</h3>
+        <div class="row">
+            @foreach (var job in Model.NewJobs)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm">
+
+                        <img class="card-img-top job-image"
+                             src="@(Url.Content("~/Content/Images/congty/" + (job.CONGTY?.Logo ?? "default.jpg")))"
+                             alt="Logo công ty @(job.CONGTY?.TenCT ?? "")"
+                             style="cursor:pointer;"
+                             data-type="job"
+                             data-id="@job.MaVL"
+                             data-title="@job.TieuDe"
+                             data-company="@(job.CONGTY?.TenCT ?? "Chưa cập nhật")"
+                             data-location="@job.DiaDiem"
+                             data-salary="@job.Luong"
+                             data-description="@job.Mota"
+                             data-requirements="@job.YeuCau"
+                             data-deadline="@(job.HanNop?.ToString("dd/MM/yyyy") ?? "N/A")" />
+
+                        <div class="card-body">
+                            <h5 class="card-title">@job.TieuDe</h5>
+                            <p><strong>Công ty:</strong> @(job.CONGTY?.TenCT ?? "Chưa cập nhật")</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Phân trang -->
+        <nav>
+            <ul class="pagination justify-content-center">
+                @for (int i = 1; i <= ViewBag.NewJobsTotalPages; i++)
+                {
+                    <li class="page-item @(i == ViewBag.NewJobsCurrentPage ? "active" : "")">
+                        @Html.ActionLink(i.ToString(), "Index", new
+                        {
+                            newJobsPage = i,
+                            hotJobsPage = ViewBag.HotJobsCurrentPage,
+                            allJobsPage = ViewBag.AllJobsCurrentPage,
+                            hotCompaniesPage = ViewBag.HotCompaniesCurrentPage,
+                            newsPage = ViewBag.NewsCurrentPage
+                        }, new { @class = "page-link" })
+                    </li>
+                }
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Tin Hot -->
+    <div class="card mb-5 p-3 border-danger shadow-sm">
+        <h3 class="mb-3 font-weight-bold">🔥 Tin tuyển dụng HOT</h3>
+        <div class="row">
+            @foreach (var job in Model.HotJobs)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm border-danger">
+
+                        <img class="card-img-top job-image"
+                             src="@(Url.Content("~/Content/Images/congty/" + (job.CONGTY?.Logo ?? "default.jpg")))"
+                             alt="Logo công ty @(job.CONGTY?.TenCT ?? "")"
+                             style="cursor:pointer;"
+                             data-type="job"
+                             data-id="@job.MaVL"
+                             data-title="@job.TieuDe"
+                             data-company="@(job.CONGTY?.TenCT ?? "Chưa cập nhật")"
+                             data-location="@job.DiaDiem"
+                             data-salary="@job.Luong"
+                             data-description="@job.Mota"
+                             data-requirements="@job.YeuCau"
+                             data-deadline="@(job.HanNop?.ToString("dd/MM/yyyy") ?? "N/A")" />
+
+                        <div class="card-body">
+                            <h5 class="card-title text-danger">@job.TieuDe</h5>
+
+                            <p>@(job.CONGTY?.TenCT ?? "Chưa cập nhật")</p>
+
+                            <p class="text-warning">🔥 Hot Job</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <nav>
+            <ul class="pagination justify-content-center">
+                @for (int i = 1; i <= ViewBag.HotJobsTotalPages; i++)
+                {
+                    <li class="page-item @(i == ViewBag.HotJobsCurrentPage ? "active" : "")">
+                        @Html.ActionLink(i.ToString(), "Index", new
+                        {
+                            newJobsPage = ViewBag.NewJobsCurrentPage,
+                            hotJobsPage = i,
+                            allJobsPage = ViewBag.AllJobsCurrentPage,
+                            hotCompaniesPage = ViewBag.HotCompaniesCurrentPage,
+                            newsPage = ViewBag.NewsCurrentPage
+                        }, new { @class = "page-link" })
+                    </li>
+                }
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Danh sách việc làm -->
+    <div class="card mb-5 p-3 border-info shadow-sm">
+        <h3 class="mb-3 font-weight-bold">📌 Danh sách việc làm</h3>
+        <div class="row">
+            @foreach (var job in Model.AllJobs)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm">
+
+                        <img class="card-img-top job-image"
+                             src="@(Url.Content("~/Content/Images/chude/" + (job.CHUDE?.HinhAnh ?? "default.jpg")))"
+                             alt="Hình chủ đề @(job.CHUDE?.TenChuDe ?? "")"
+                             style="cursor:pointer;"
+                             data-type="job"
+                             data-id="@job.MaVL"
+                             data-title="@job.TieuDe"
+                             data-company="@(job.CONGTY?.TenCT ?? "Chưa cập nhật")"
+                             data-location="@job.DiaDiem"
+                             data-salary="@job.Luong"
+                             data-description="@job.Mota"
+                             data-requirements="@job.YeuCau"
+                             data-deadline="@(job.HanNop?.ToString("dd/MM/yyyy") ?? "N/A")" />
+
+                        <div class="card-body">
+                            <h5 class="card-title">@job.TieuDe</h5>
+
+                            <p>@(job.CONGTY?.TenCT ?? "Chưa cập nhật")</p>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+
+        <nav>
+            <ul class="pagination justify-content-center">
+                @for (int i = 1; i <= ViewBag.AllJobsTotalPages; i++)
+                {
+                    <li class="page-item @(i == ViewBag.AllJobsCurrentPage ? "active" : "")">
+                        @Html.ActionLink(i.ToString(), "Index", new
+                        {
+                            newJobsPage = ViewBag.NewJobsCurrentPage,
+                            hotJobsPage = ViewBag.HotJobsCurrentPage,
+                            allJobsPage = i,
+                            hotCompaniesPage = ViewBag.HotCompaniesCurrentPage,
+                            newsPage = ViewBag.NewsCurrentPage
+                        }, new { @class = "page-link" })
+                    </li>
+                }
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Công ty Hot -->
+    <div class="card mb-5 p-3 border-success shadow-sm">
+        <h3 class="mb-3 fw-bold">🏢 Công ty HOT</h3>
+        <div class="row">
+            @foreach (var c in Model.HotCompanies)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm h-100">
+
+                        <img class="card-img-top company-image"
+                             src="@(Url.Content("~/Content/Images/congty/" + (c.Logo ?? "default.jpg")))"
+                             alt="Logo công ty @c.TenCT"
+                             style="cursor:pointer;"
+                             data-type="company"
+                             data-id="@c.MaCT"
+                             data-name="@c.TenCT"
+                             data-address="@c.DiaChi"
+                             data-phone="@c.SDT"
+                             data-email="@c.Email"
+                             data-description="@c.MoTa"
+                             data-website="@c.Website" />
+
+                        <div class="card-body">
+                            <h5 class="card-title">@c.TenCT</h5>
+                            <p><strong>Địa chỉ:</strong> @c.DiaChi</p>
+                            <!-- Bỏ bớt thông tin chi tiết khác để chỉ hiện địa chỉ -->
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Phân trang -->
+        <nav>
+            <ul class="pagination justify-content-center">
+                @for (int i = 1; i <= ViewBag.HotCompaniesTotalPages; i++)
+                {
+                    <li class="page-item @(i == ViewBag.HotCompaniesCurrentPage ? "active" : "")">
+                        @Html.ActionLink(i.ToString(), "Index", new
+                        {
+                            newJobsPage = ViewBag.NewJobsCurrentPage,
+                            hotJobsPage = ViewBag.HotJobsCurrentPage,
+                            allJobsPage = ViewBag.AllJobsCurrentPage,
+                            hotCompaniesPage = i,
+                            newsPage = ViewBag.NewsCurrentPage
+                        }, new { @class = "page-link" })
+                    </li>
+                }
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Tin tức -->
+    <div class="card mb-5 p-3 border-warning shadow-sm">
+        <h3 class="mb-3 fw-bold">📰 Tin tức</h3>
+        <div class="row">
+            @foreach (var news in Model.TinTucs)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <a href="@news.LinkBaiViet" target="_blank" rel="noopener noreferrer">
+                            <img class="card-img-top"
+                                 src="@(Url.Content("~/Content/Images/tintuc/" + (news.HinhAnh ?? "default.jpg")))"
+                                 alt="@news.TieuDe" />
+                        </a>
+                        <div class="card-body">
+                            <h5 class="card-title">@news.TieuDe</h5>
+
+                            <p>@(news.NoiDung?.Length > 100 ? news.NoiDung.Substring(0, 100) + "..." : news.NoiDung)</p>
+
+                            <p class="text-muted">
+                                <small>@(news.NgayDang?.ToString("dd/MM/yyyy"))</small>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <nav>
+            <ul class="pagination justify-content-center">
+                @for (int i = 1; i <= ViewBag.NewsTotalPages; i++)
+                {
+                    <li class="page-item @(i == ViewBag.NewsCurrentPage ? "active" : "")">
+                        @Html.ActionLink(i.ToString(), "Index", new
+                        {
+                            newJobsPage = ViewBag.NewJobsCurrentPage,
+                            hotJobsPage = ViewBag.HotJobsCurrentPage,
+                            allJobsPage = ViewBag.AllJobsCurrentPage,
+                            hotCompaniesPage = ViewBag.HotCompaniesCurrentPage,
+                            newsPage = i
+                        }, new { @class = "page-link" })
+                    </li>
+                }
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Giới thiệu T&V -->
+    <div class="row bg-light p-4 mt-5">
+        <div class="col-md-4">
+            <img src="~/Content/Images/4.png" class="img-fluid" />
+        </div>
+        <div class="col-md-8 d-flex flex-column justify-content-center align-items-center" style="min-height: 100%;">
+            <h4 class="font-weight-bold text-center">T&V – Định hướng nghề nghiệp tương lai</h4>
+            <p class="text-center">Giúp đỡ ứng viên trong việc tìm kiếm việc làm uy tín, tiện lợi.</p>
+            <p class="text-center">Giúp đỡ nhà tuyển dụng tiếp cận ứng viên chất lượng.</p>
+            <p class="text-center">T&V hân hạnh đồng hành trong công cuộc giảm tỷ lệ thất nghiệp tại khu vực miền Nam.</p>
+        </div>
+    </div>
+    <!-- Modal Chi tiết -->
+    <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="detailModalLabel">Chi tiết</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Nội dung chi tiết sẽ được điền bằng JS -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" id="applyBtn" style="display:none;">Ứng tuyển</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @* Lấy loại tài khoản từ Session *@
+    @{
+        var isUngVien = Session["LoaiTK"]?.ToString() == "UngVien";
+    }
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var detailModal = new bootstrap.Modal(document.getElementById('detailModal'), {});
+            var modalTitle = document.getElementById('detailModalLabel');
+            var modalBody = document.querySelector('#detailModal .modal-body');
+            var applyBtn = document.getElementById('applyBtn');
+
+            // Xuất biến C# → JS
+            var isUngVien = @Html.Raw(Json.Encode(isUngVien));
+
+            var currentJobId = null;
+            var currentType = null;
+
+            document.querySelectorAll('.job-image, .company-image').forEach(function (el) {
+                el.addEventListener('click', function () {
+
+                    var type = el.getAttribute('data-type');
+                    currentType = type;
+
+                    if (type === 'job') {
+                        currentJobId = el.getAttribute('data-id');
+
+                        modalTitle.textContent = "Thông tin việc làm: " + el.dataset.title;
+
+                        modalBody.innerHTML = `
+                            <table class="info-table">
+                                <tr><th>Công ty</th><td>${el.dataset.company}</td></tr>
+                                <tr><th>Địa điểm</th><td>${el.dataset.location}</td></tr>
+                                <tr><th>Lương</th><td>${el.dataset.salary}</td></tr>
+                                <tr><th>Mô tả</th><td>${el.dataset.description}</td></tr>
+                                <tr><th>Yêu cầu</th><td>${el.dataset.requirements}</td></tr>
+                                <tr><th>Hạn nộp</th><td>${el.dataset.deadline}</td></tr>
+                            </table>
+                        `;
+
+                        // Chỉ ứng viên mới nhìn thấy nút ứng tuyển
+                        applyBtn.style.display = isUngVien ? "inline-block" : "none";
+                    }
+                    else if (type === 'company') {
+
+                        modalTitle.textContent = "Thông tin công ty: " + el.dataset.name;
+
+                        modalBody.innerHTML = `
+                            <table class="info-table">
+                                <tr><th>Địa chỉ</th><td>${el.dataset.address}</td></tr>
+                                <tr><th>Điện thoại</th><td>${el.dataset.phone}</td></tr>
+                                <tr><th>Email</th><td>${el.dataset.email}</td></tr>
+                                <tr><th>Mô tả</th><td>${el.dataset.description}</td></tr>
+                                <tr><th>Website</th><td><a href="${el.dataset.website}" target="_blank">${el.dataset.website}</a></td></tr>
+                            </table>
+                        `;
+
+                        applyBtn.style.display = "none"; // Công ty → Không có nút
+                    }
+
+                    detailModal.show();
+                });
+            });
+
+            applyBtn.addEventListener('click', function () {
+                if (currentType === "job" && currentJobId) {
+                    window.location.href = '/UngTuyen/Apply?jobId=' + currentJobId;
+                }
+            });
+        });
+    </script>
+}

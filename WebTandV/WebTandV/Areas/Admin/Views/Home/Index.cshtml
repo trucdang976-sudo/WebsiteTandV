@@ -1,0 +1,70 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập Admin";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 style="text-align:center; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    QUẢN TRỊ QUẢN LÝ TUYÊN DỤNG T&V
+</h2>
+
+<form action="@Url.Action("Login", "Home", new { area = "Admin" })" method="post" class="login-box">
+    <fieldset class="login-body">
+        <label for="Username">Tên đăng nhập</label>
+        <input type="text" name="Username" id="Username" placeholder="Nhập tên đăng nhập" required />
+
+        <label for="Password">Mật khẩu</label>
+        <input type="password" name="Password" id="Password" placeholder="Nhập mật khẩu" required />
+    </fieldset>
+
+    <footer>
+        <input type="submit" class="btnLogin" value="Đăng nhập" />
+    </footer>
+
+    @if (ViewBag.Error != null)
+    {
+        <p style="color:red; text-align:center; margin-top:10px;">@ViewBag.Error</p>
+    }
+</form>
+
+<style>
+    .login-box {
+        width: 320px;
+        margin: 50px auto;
+        padding: 20px 25px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background-color: #fafafa;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .login-body label {
+        display: block;
+        margin-top: 10px;
+        font-weight: 600;
+    }
+
+    .login-body input[type="text"],
+    .login-body input[type="password"] {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .btnLogin {
+        width: 100%;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 8px;
+        margin-top: 15px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+        .btnLogin:hover {
+            background-color: #0056b3;
+        }
+</style>

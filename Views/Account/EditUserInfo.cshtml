@@ -1,0 +1,163 @@
+﻿@model WebTandV.Models.UserModel
+
+@{
+    ViewBag.Title = "Sửa thông tin cá nhân";
+}
+
+<h3 class="mb-3">Sửa thông tin</h3>
+
+@using (Html.BeginForm("EditUserInfo", "Account", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    @Html.HiddenFor(m => m.Role)
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Username)
+        @Html.TextBoxFor(m => m.Username, new { @class = "form-control", @readonly = "readonly" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Email)
+        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", @readonly = "readonly" })
+    </div>
+
+    <!-- ========================= UNG VIEN ========================= -->
+    if (Model.Role == "UngVien")
+    {
+        <div class="form-group">
+            @Html.LabelFor(m => m.HoTen)
+            @Html.TextBoxFor(m => m.HoTen, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.NgaySinh)
+            @Html.TextBoxFor(m => m.NgaySinh, "{0:yyyy-MM-dd}", new { @type = "date", @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.GioiTinh)
+            @Html.DropDownListFor(
+                m => m.GioiTinh,
+                new SelectList(new[] { "Nam", "Nữ", "Khác" }),
+                "Chọn giới tính",
+                new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.DiaChi)
+            @Html.TextBoxFor(m => m.DiaChi, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.SoDienThoai)
+            @Html.TextBoxFor(m => m.SoDienThoai, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label>Ảnh ứng viên</label>
+            <input type="file" name="AnhUngVien" class="form-control" />
+
+            @if (!string.IsNullOrEmpty(Model.AnhUngVienPath))
+            {
+                <img src="@Model.AnhUngVienPath" style="max-width:150px;margin-top:10px;" />
+            }
+        </div>
+
+        <div class="form-group">
+            <label>CV ứng viên</label>
+            <input type="file" name="CvUpload" class="form-control" />
+
+            @if (!string.IsNullOrEmpty(Model.CvPath))
+            {
+                <a href="@Model.CvPath" target="_blank">Xem CV hiện tại</a>
+            }
+        </div>
+    }
+
+    <!-- ========================= NHA TUYEN DUNG ========================= -->
+    if (Model.Role == "NhaTuyenDung")
+    {
+        <div class="form-group">
+            @Html.LabelFor(m => m.TenCongTy)
+            @Html.TextBoxFor(m => m.TenCongTy, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.TenNguoiDieuHanh)
+            @Html.TextBoxFor(m => m.TenNguoiDieuHanh, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.DiaChiTruSo)
+            @Html.TextBoxFor(m => m.DiaChiTruSo, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.SoChiNhanh)
+            @Html.TextBoxFor(m => m.SoChiNhanh, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.NamBatDau)
+            @Html.TextBoxFor(m => m.NamBatDau, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.MaSoThue)
+            @Html.TextBoxFor(m => m.MaSoThue, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.SoDienThoai)
+            @Html.TextBoxFor(m => m.SoDienThoai, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label>Ảnh nhà tuyển dụng</label>
+            <input type="file" name="AnhNhaTuyenDung" class="form-control" />
+
+            @if (!string.IsNullOrEmpty(Model.AnhNhaTuyenDungPath))
+            {
+                <img src="@Model.AnhNhaTuyenDungPath" style="max-width:150px;margin-top:10px;" />
+            }
+        </div>
+
+        <div class="form-group">
+            <label>File chứng thực</label>
+            <input type="file" name="FileChungThucUpload" class="form-control" />
+
+            @if (!string.IsNullOrEmpty(Model.FileChungThucPath))
+            {
+                <a href="@Model.FileChungThucPath" target="_blank">Xem file chứng thực</a>
+            }
+        </div>
+    }
+
+    <!-- BUTTON -->
+    <div class="mt-3">
+        <button type="submit" class="btn btn-success">✔ Cập nhật thông tin</button>
+        <a href="@Url.Action("UserInfo", "Account")" class="btn btn-secondary">Hủy</a>
+    </div>
+
+}
+
+@section Scripts {
+    <script>
+        var form = document.querySelector("form");
+        if (form) {
+            form.addEventListener("submit", function (e) {
+                var phoneInput = document.querySelector("input[name='SoDienThoai']");
+                if (phoneInput) {
+                    var phone = phoneInput.value.trim();
+                    var phoneRegex = /^0\d{9}$/;
+                    if (!phoneRegex.test(phone)) {
+                        e.preventDefault();
+                        alert("Số điện thoại phải là 10 số và bắt đầu bằng 0.");
+                        phoneInput.focus();
+                    }
+                }
+            });
+        }
+    </script>
+}

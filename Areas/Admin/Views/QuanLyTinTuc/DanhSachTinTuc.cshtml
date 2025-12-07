@@ -1,0 +1,68 @@
+﻿@model List<WebTandV.Models.TINTUC>
+
+@{
+    ViewBag.Title = "Quản lý tin tức";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<p>
+    <a href="@Url.Action("ThemTinTuc", "QuanLyTinTuc", new { area = "Admin" })" class="btn btn-success mb-3">Thêm tin tức</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Tiêu đề</th>
+            <th>Ngày đăng</th>
+            <th>Hình ảnh</th>
+            <th>Link bài viết</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var t in Model)
+            {
+                <tr>
+                    <td>@t.TieuDe</td>
+                    <td>@(t.NgayDang.HasValue ? t.NgayDang.Value.ToString("dd/MM/yyyy") : "Chưa có")</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(t.HinhAnh))
+                        {
+                            <img src="@Url.Content("~/Content/Images/TinTuc/" + t.HinhAnh)" style="max-width:100px;" alt="@t.TieuDe" />
+                        }
+                        else
+                        {
+                            <span>Chưa có</span>
+                        }
+                    </td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(t.LinkBaiViet))
+                        {
+                            <a href="@t.LinkBaiViet" target="_blank">Xem bài viết</a>
+                        }
+                        else
+                        {
+                            <span>Chưa có</span>
+                        }
+                    </td>
+                    <td>
+                        <a href="@Url.Action("SuaTinTuc", "QuanLyTinTuc", new { area = "Admin", id = t.MaTin })" class="btn btn-primary btn-sm">Sửa</a>
+                        <a href="@Url.Action("XoaTinTuc", "QuanLyTinTuc", new { area = "Admin", id = t.MaTin })" class="btn btn-danger btn-sm"
+                           onclick="return confirm('Bạn có chắc muốn xóa tin này không?');">
+                            Xóa
+                        </a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" class="text-center">Chưa có tin tức nào trong hệ thống.</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,18 @@
+﻿
+@model WebTandV.Models.DanhMucCongViec
+@{
+    ViewBag.Title = "Xóa danh mục";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2>XÓA DANH MỤC</h2>
+<hr />
+
+<p>Bạn có chắc muốn xóa <b>@Model.TenDM</b>?</p>
+
+@using (Html.BeginForm("Delete", "DanhMucCongViec", FormMethod.Post))
+{
+    @Html.HiddenFor(m => m.IdDM)
+    <button class="btn btn-danger">Xóa</button>
+    <a href="@Url.Action("Index")" class="btn btn-default">Hủy</a>
+}

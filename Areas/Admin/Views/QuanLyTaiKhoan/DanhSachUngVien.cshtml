@@ -1,0 +1,63 @@
+﻿@model List<WebTandV.Models.TAIKHOAN>
+@{
+    ViewBag.Title = "Danh sách ứng viên";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Tài khoản</th>
+            <th>Email</th>
+            <th>Mật khẩu</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var uv in Model)
+        {
+            <tr>
+                <td>@uv.TaiKhoan1</td>
+                <td>@uv.Email</td>
+                <td>@uv.MatKhau</td>
+                <td>
+                    <!-- Nút mở modal -->
+                    <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#viewModal_@uv.MaTK">
+                        Xem
+                    </button>
+
+                    <!-- Nút xóa -->
+                    <a href="@Url.Action("Xoa", "QuanLyTaiKhoan", new { id = uv.MaTK, loaiTK = uv.LoaiTK, area = "Admin" })"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Bạn có chắc muốn xóa tài khoản @uv.TaiKhoan1 không?');">
+                        Xóa
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@* ===== Modal hiển thị chi tiết ===== *@
+@foreach (var uv in Model)
+{
+    <div class="modal fade" id="viewModal_@uv.MaTK" tabindex="-1" aria-labelledby="viewModalLabel_@uv.MaTK" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-md">
+            <div class="modal-content p-4">
+                <div class="modal-header border-0 justify-content-between">
+                    <h5 class="modal-title" id="viewModalLabel_@uv.MaTK">Thông tin tài khoản</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Tài khoản:</strong> @uv.TaiKhoan1</p>
+                    <p><strong>Email:</strong> @uv.Email</p>
+                    <p><strong>Mật khẩu:</strong> @uv.MatKhau</p>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}

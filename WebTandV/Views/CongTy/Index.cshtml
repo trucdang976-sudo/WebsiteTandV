@@ -1,0 +1,78 @@
+﻿@model IEnumerable<WebTandV.Models.CONGTY>
+
+@{
+    ViewBag.Title = "Danh sách công ty";
+    var selectedLocation = ViewBag.SelectedLocation as string;
+}
+
+<h2 class="mb-4">Danh sách công ty</h2>
+
+<!-- Bộ lọc theo địa chỉ -->
+<form method="get" class="mb-4 form-inline">
+
+    <label class="mr-2 font-weight-bold">Lọc theo địa chỉ:</label>
+
+    <select name="location" class="form-control" onchange="this.form.submit()">
+        <option value="">Tất cả</option>
+
+        @{
+            var locations = new List<string> {
+                "Bình Dương", "Đồng Nai", "TP.HCM", "Vũng Tàu", "Cần Thơ"
+            };
+
+            foreach (var loc in locations)
+            {
+                <option value="@loc" @(selectedLocation == loc ? "selected" : "")>@loc</option>
+            }
+        }
+    </select>
+
+</form>
+
+<!-- Bảng danh sách công ty -->
+<table class="table table-bordered table-striped text-center">
+    <thead class="thead-dark">
+        <tr>
+            <th>Tên công ty</th>
+            <th>Địa chỉ</th>
+            <th>Email</th>
+            <th>SĐT</th>
+            <th>Website</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="5" class="text-danger font-weight-bold">
+                    Không có công ty nào thuộc khu vực này.
+                </td>
+            </tr>
+        }
+        else
+        {
+            foreach (var ct in Model)
+            {
+                <tr>
+                    <td>@ct.TenCT</td>
+                    <td>@ct.DiaChi</td>
+                    <td>@ct.Email</td>
+                    <td>@ct.SDT</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(ct.Website))
+                        {
+                            <a href="@ct.Website" target="_blank" rel="noopener noreferrer">
+                                @ct.Website
+                            </a>
+                        }
+                        else
+                        {
+                            <span>Không có</span>
+                        }
+                    </td> <!-- Hiển thị Website -->
+                </tr>
+            }
+        }
+    </tbody>
+</table>

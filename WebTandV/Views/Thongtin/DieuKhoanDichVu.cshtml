@@ -1,0 +1,103 @@
+﻿@{
+    ViewBag.Title = "Điều khoản dịch vụ - T&V";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background-color: #fff8f8;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #660a0a;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+            header h1 {
+                font-weight: 700;
+                letter-spacing: 2px;
+            }
+
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem 3rem;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(102,10,10,0.15);
+        }
+
+        h2 {
+            border-bottom: 3px solid #660a0a;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        ol {
+            font-size: 1.1rem;
+            margin-left: 1.3rem;
+        }
+
+            ol li {
+                margin-bottom: 0.8rem;
+            }
+
+        p {
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .btn-back {
+            margin-top: 2rem;
+            background-color: #660a0a;
+            color: white;
+            border-radius: 6px;
+            padding: 0.5rem 1.6rem;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+            .btn-back:hover {
+                background-color: #4a0606;
+                color: #fff;
+                text-decoration: none;
+            }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>T&V Tuyển dụng</h1>
+    </header>
+
+    <section class="content">
+        <h2>Điều khoản dịch vụ</h2>
+
+        <p>Khi sử dụng dịch vụ của T&V, bạn đồng ý tuân thủ các điều khoản và điều kiện sau:</p>
+
+        <ol>
+            <li>Người dùng cam kết cung cấp thông tin chính xác, đầy đủ và chịu trách nhiệm về tính hợp pháp của các thông tin đó.</li>
+            <li>T&V không chịu trách nhiệm về các hành vi vi phạm pháp luật hoặc sai sót của người dùng trên nền tảng.</li>
+            <li>Chúng tôi có quyền tạm ngưng hoặc chấm dứt quyền truy cập của người dùng khi phát hiện vi phạm các điều khoản này.</li>
+            <li>T&V được quyền thay đổi, cập nhật điều khoản dịch vụ và sẽ thông báo đến người dùng theo cách phù hợp.</li>
+        </ol>
+
+        <p>Vui lòng đọc kỹ các điều khoản trước khi sử dụng dịch vụ để đảm bảo quyền lợi của bạn.</p>
+
+        <center><a href="javascript:history.back()" class="btn-back">← Quay lại</a></center>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

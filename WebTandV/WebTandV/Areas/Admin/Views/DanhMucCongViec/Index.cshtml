@@ -1,0 +1,40 @@
+﻿@model IEnumerable<WebTandV.Models.DanhMucCongViec>
+@{
+    ViewBag.Title = "Danh mục công việc";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2>DANH MỤC CÔNG VIỆC</h2>
+<hr />
+
+<p>
+    <a class="btn btn-success" href="@Url.Action("Create")">
+        <i class="fa fa-plus"></i> Thêm danh mục
+    </a>
+</p>
+
+<table class="table table-bordered table-hover">
+    <thead class="bg-primary" style="color:white;">
+        <tr>
+            <th width="80">ID</th>
+            <th>Tên danh mục</th>
+            <th>Mô tả</th>
+            <th width="120">Hành động</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.IdDM</td>
+                <td>@item.TenDM</td>
+                <td>@item.MoTa</td>
+                <td>
+                    <a class="btn btn-warning btn-xs" href="@Url.Action("Edit", new { id = item.IdDM })">Sửa</a>
+                    <a class="btn btn-danger btn-xs" href="@Url.Action("Delete", new { id = item.IdDM })">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,41 @@
+﻿@model WebTandV.Models.DICHVU
+
+@{
+    ViewBag.Title = "Thêm dịch vụ";
+}
+
+<h2 class="mb-4 text-center">@ViewBag.Title</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        @using (Html.BeginForm("ThemDichVu", "Home", FormMethod.Post, new { area = "Admin" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.TenGoi, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.TenGoi, new { @class = "form-control", placeholder = "Nhập tên gói dịch vụ", required = "required" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.GiaUngVien, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.GiaUngVien, new { @class = "form-control", type = "number", min = "0", placeholder = "Giá cho ứng viên", required = "required" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.GiaNhaTuyenDung, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.GiaNhaTuyenDung, new { @class = "form-control", type = "number", min = "0", placeholder = "Giá cho nhà tuyển dụng", required = "required" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.MoTa, new { @class = "form-label" })
+                @Html.TextAreaFor(m => m.MoTa, 5, 40, new { @class = "form-control", placeholder = "Mô tả dịch vụ" })
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary px-4">Thêm dịch vụ</button>
+                <a href="@Url.Action("DanhSachDichVu", "QuanLyDichVu", new { area = "Admin" })" class="btn btn-secondary px-4 ms-2">Hủy</a>
+            </div>
+        }
+    </div>
+</div>

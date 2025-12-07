@@ -1,0 +1,37 @@
+﻿@using WebTandV.Models
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Vị trí</th>
+            <th>Công ty</th>
+            <th>Ngày ứng tuyển</th>
+            <th>Trạng thái</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TinTuyenDung.TenViecLam</td>
+                <td>@item.TinTuyenDung.CongTy</td>
+                <td>@item.NgayUngTuyen.ToString("dd/MM/yyyy")</td>
+
+                <td>
+                    @if (item.TrangThai == TrangThaiEnum.DangDuyet)
+                    {
+                        <span class="badge bg-warning text-dark">Đang duyệt</span>
+                    }
+                    else if (item.TrangThai == TrangThaiEnum.ThongQua)
+                    {
+                        <span class="badge bg-success">Thông qua</span>
+                    }
+                    else if (item.TrangThai == TrangThaiEnum.TuChoi)
+                    {
+                        <span class="badge bg-danger">Từ chối</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

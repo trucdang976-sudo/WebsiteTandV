@@ -1,0 +1,48 @@
+﻿
+@model List<WebTandV.Models.CONGTY>
+@{
+    ViewBag.Title = "Quản lý nhà tuyển dụng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-primary">🏢 Danh sách Nhà Tuyển Dụng</h2>
+<hr />
+
+<table class="table table-bordered table-hover">
+    <thead class="bg-primary" style="color:white">
+        <tr>
+            <th style="width:70px">Mã CT</th>
+            <th>Tên công ty</th>
+            <th>Địa chỉ</th>
+            <th>Email</th>
+            <th>SĐT</th>
+            <th style="width:150px">Hành động</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var ct in Model)
+        {
+            <tr>
+                <td>@ct.MaCT</td>
+                <td>@ct.TenCT</td>
+                <td>@ct.DiaChi</td>
+                <td>@ct.Email</td>
+                <td>@ct.SDT</td>
+
+                <td>
+                    <a class="btn btn-info btn-sm"
+                       href="@Url.Action("Details","CongTy", new { id = ct.MaCT })">
+                        Xem
+                    </a>
+
+                    <a class="btn btn-danger btn-sm"
+                       onclick="return confirm('Xóa công ty này?')"
+                       href="@Url.Action("Delete","CongTy", new { id = ct.MaCT })">
+                        Xóa
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

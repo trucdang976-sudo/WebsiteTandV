@@ -1,0 +1,25 @@
+﻿@model WebTandV.Models.VIECLAM
+@{
+    ViewBag.Title = "Chi tiết việc làm";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-info">📄 Chi tiết tin tuyển dụng</h2>
+<hr />
+
+<table class="table table-bordered">
+    <tr><th>Mã việc làm</th><td>@Model.MaVL</td></tr>
+    <tr><th>Tiêu đề</th><td>@Model.TieuDe</td></tr>
+    <tr><th>Công ty</th><td>@Model.CONGTY.TenCT</td></tr>
+    <tr><th>Chủ đề</th><td>@Model.CHUDE.TenChuDe</td></tr>
+    <tr><th>Địa điểm</th><td>@Model.DiaDiem</td></tr>
+    <tr><th>Lương</th><td>@Model.Luong</td></tr>
+    <tr><th>Mô tả</th><td>@Html.Raw(Model.Mota)</td></tr>
+    <tr><th>Yêu cầu</th><td>@Html.Raw(Model.YeuCau)</td></tr>
+    <tr><th>Hạn nộp</th><td>@Model.HanNop?.ToString("dd/MM/yyyy")</td></tr>
+    <tr><th>Ngày đăng</th><td>@Model.NgayDang?.ToString("dd/MM/yyyy")</td></tr>
+    <tr><th>Nổi bật?</th><td>@(Model.IsHot ? "Có" : "Không")</td></tr>
+</table>
+
+<a href="@Url.Action("Edit", new { id = Model.MaVL })" class="btn btn-warning">Sửa</a>
+<a href="@Url.Action("Index")" class="btn btn-secondary">Quay lại</a>

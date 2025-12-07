@@ -1,0 +1,48 @@
+﻿@model List<WebTandV.Models.Review>
+
+@{
+    ViewBag.Title = "Danh sách đánh giá";
+}
+
+<h2 class="mb-4 text-center text-primary">@ViewBag.Title</h2>
+
+<div class="mb-3">
+    <strong>Tổng số đánh giá: @Model?.Count ?? 0</strong>
+</div>
+
+<table class="table table-bordered table-striped table-hover align-middle">
+    <thead class="table-dark text-center">
+        <tr>
+            <th style="width:5%">STT</th>
+            <th style="width:20%">Người dùng</th>
+            <th style="width:10%">Điểm</th>
+            <th>Bình luận</th>
+            <th style="width:20%">Thời gian</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            int stt = 1;
+            foreach (var review in Model.OrderByDescending(r => r.CreatedAt))
+            {
+                <tr>
+                    <td class="text-center">@stt</td>
+                    <td>@(!string.IsNullOrEmpty(review.Username) ? review.Username : "Khách")</td>
+                    <td class="text-center">@review.Rating 🌟</td>
+                    <td>@(!string.IsNullOrEmpty(review.Comment) ? review.Comment : "-")</td>
+                    <td class="text-center">@review.CreatedAt.ToString("HH:mm:ss dd/MM/yyyy")</td>
+                </tr>
+                stt++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" class="text-center">Chưa có đánh giá nào</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="@Url.Action("Index", "Home", new { area = "Admin" })" class="btn btn-primary mt-3">← Quay lại trang quản trị</a>

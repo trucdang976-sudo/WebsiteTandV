@@ -1,0 +1,331 @@
+﻿@{
+    var role = Session["UserRole"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.TieuDe</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link href="@Url.Content("~/Content/bootstrap.min.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/site.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/custom.css")" rel="stylesheet" />
+</head>
+
+<body>
+    <!-- Hiện thông báo -->
+    @if (TempData["SuccessMessage"] != null || TempData["ErrorMessage"] != null)
+    {
+        <div class="alert-fixed-center">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show mb-0">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-danger alert-dismissible fade show mb-0">
+                    @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+        </div>
+    }
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+            <div class="container">
+
+                <a class="navbar-brand fw-bold" href="@Url.Action("Index", "Home")">
+                    <img src="@Url.Content("~/Content/Images/4.png")" style="height:40px;" />
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarMain">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-center">
+                        <li class="nav-item">
+                            <a class="nav-link px-3" href="@Url.Action("Index", "Home")">Trang chủ</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link px-3" href="@Url.Action("DataAccess", "Home")">Dữ liệu truy cập</a>
+                        </li>
+
+                        <!-- Danh mục -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle px-3" href="#" data-bs-toggle="dropdown">Danh mục</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="@Url.Action("Index", "ViecLam")">Việc làm</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("Index", "TinTuyenDung")">Tin tuyển dụng</a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("Index", "CongTy")">Công ty</a></li>
+
+                                @if (ViewBag.UserRole != null && ViewBag.UserRole.ToString() == "NhaTuyenDung")
+                                {
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("Index", "Service")">Dịch vụ tuyển dụng</a></li>
+                                }
+                            </ul>
+                        </li>
+
+                        <!-- MỤC RIÊNG CHO ỨNG VIÊN -->
+                        @if (role == "UngVien")
+
+                        {
+                            <!-- Lịch sử ứng tuyển -->
+                            <li class="nav-item">
+                                <a class="nav-link px-3" href="@Url.Action("UngVienIndex", "UngVien")">Lịch sử ứng tuyển</a>
+                            </li>
+
+                            <!-- Dịch vụ dành cho ứng viên -->
+                            <li class="nav-item">
+                                <a class="nav-link px-3" href="@Url.Action("Index", "Service")">Dịch vụ</a>
+                            </li>
+                        }
+
+                        <!-- MỤC RIÊNG CHO NHÀ TUYỂN DỤNG -->
+                        @if (role == "NhaTuyenDung")
+
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle px-3" href="#" id="tinTuyenDungDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Tin tuyển dụng
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="tinTuyenDungDropdown">
+                                    <li>
+                                        <a class="dropdown-item" href="@Url.Action("DangTin", "TinTuyenDung")">
+                                            Tiến hành đăng tin
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="@Url.Action("LichSuDangTin", "TinTuyenDung")">
+                                            Lịch sử đăng tin
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+
+                            <!-- Danh sách ứng viên -->
+                            <li class="nav-item">
+                                <a class="nav-link px-3" href="@Url.Action("DanhSachUngVien", "UngVien")">Danh sách ứng viên</a>
+                            </li>
+
+                            <!-- Dịch vụ tuyển dụng -->
+                            <li class="nav-item">
+                                <a class="nav-link px-3" href="@Url.Action("Index", "Service")">Dịch vụ</a>
+                            </li>
+                        }
+                    </ul>
+
+                    <!-- Search -->
+                    <form class="d-flex me-3" method="get" action="@Url.Action("Search", "Home")">
+                        <input class="form-control" name="q" placeholder="Tìm kiếm..." />
+                        <button class="btn btn-outline-success ms-2">Tìm</button>
+                    </form>
+
+                    <!-- Tài khoản -->
+                    <ul class="navbar-nav">
+                        <li class="nav-item dropdown">
+                            @if (User.Identity.IsAuthenticated)
+                            {
+                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                    Xin chào, <b>@User.Identity.Name</b>
+                                </a>
+
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" href="@Url.Action("UserInfo", "Account")">Thông tin của tôi</a></li>
+                                    <li>
+                                        <form method="post" action="@Url.Action("Logout", "Account")">
+                                            <button class="btn btn-danger w-100">Thoát</button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            }
+                            else
+                            {
+                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Tài khoản</a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" data-bs-toggle="modal" data-bs-target="#loginModal">Đăng nhập</a></li>
+                                    <li><a class="dropdown-item" data-bs-toggle="modal" data-bs-target="#registerModal">Đăng ký</a></li>
+                                </ul>
+                            }
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+
+        <div class="marquee">
+            <span>Chào mừng bạn đến với trang tuyển dụng trực tuyến T&V khu vực miền nam!</span>
+        </div>
+    </header>
+
+    <main class="container my-4">
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5><strong>T&V</strong></h5>
+                    <ul class="list-unstyled">
+                        <li>Tuyển dụng nhân sự trực tuyến khu vực miền nam.</li>
+                        <li>Nhanh chóng, tiện lợi, đáp ứng nhu cầu cho ứng viên và nhà tuyển dụng.</li>
+                        <li>An toàn, bảo mật thông tin.</li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <h5><strong>Về chúng tôi</strong></h5>
+                    <ul class="list-unstyled">
+                        <li>@Html.ActionLink("Giới thiệu", "GioiThieu", "ThongTin", null, new { @class = "text-light" })</li>
+                        <li>@Html.ActionLink("Hướng dẫn sử dụng dịch vụ", "HuongDanSuDung", "ThongTin", null, new { @class = "text-light" })</li>
+                        <li>@Html.ActionLink("Chính sách bảo mật", "ChinhSachBaoMat", "ThongTin", null, new { @class = "text-light" })</li>
+                        <li>@Html.ActionLink("Điều khoản dịch vụ", "DieuKhoanDichVu", "ThongTin", null, new { @class = "text-light" })</li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <h5><strong>Liên hệ</strong></h5>
+                    <ul class="list-unstyled">
+                        <li>Email 1: 2324801030066@student.tdmu.edu.vn</li>
+                        <li>Email 2: 2324801030070@student.tdmu.edu.vn</li>
+                        <li>Email 3: 2324801030078@student.tdmu.edu.vn</li>
+                        <li>Địa chỉ: 06 Trần Văn Ơn, Phú Lợi, TP.HCM</li>
+                        <li>Thuộc trường Đại học Thủ Dầu Một</li>
+                        <li>Điện thoại: 0123456789</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-center border-top pt-3 mt-3">
+                © 2025 - T&V Tuyển dụng nhân sự khu vực miền nam Việt Nam - Đồ án bởi Thiêm Trúc Vy ©
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="@Url.Content("~/Scripts/jquery-3.6.0.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/bootstrap.bundle.min.js")"></script>
+    @RenderSection("scripts", required: false)
+
+    @* Modal Đăng nhập *@
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-md">
+            <form method="post" action="@Url.Action("Login", "Account")" class="modal-content p-4">
+                <div class="modal-header border-0 justify-content-center">
+                    <center><h5 class="modal-title w-100 text-center" id="loginModalLabel">Đăng nhập</h5></center>
+                    <button type="button" class="btn-close position-absolute end-0 top-0 m-3" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <center><label for="loginUsername" class="form-label">Tên đăng nhập</label></center>
+                        <center><input type="text" class="form-control" id="loginUsername" name="Username" placeholder="Tên đăng nhập" required /></center>
+                    </div>
+                    <div class="mb-4">
+                        <center><label for="loginPassword" class="form-label">Mật khẩu</label></center>
+                        <center><input type="password" class="form-control" id="loginPassword" name="Password" placeholder="Mật khẩu" required /></center>
+                    </div>
+
+                    <div class="text-center mb-4">
+                        <small>
+                            Bạn chưa có tài khoản?
+                            <a href="#" id="showRegisterFromLogin" class="text-primary" style="cursor:pointer;">Đăng ký!</a>
+                        </small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @* @* Modal Đăng ký *@
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-md">
+            <form method="post" action="@Url.Action("Register", "Account")" class="modal-content p-4">
+                <div class="modal-header border-0 justify-content-center">
+                    <center><h5 class="modal-title w-100 text-center" id="registerModalLabel">Đăng ký</h5></center>
+                    <button type="button" class="btn-close position-absolute end-0 top-0 m-3" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <!-- Chọn vai trò -->
+                    <div class="mb-4 text-center">
+                        <label class="form-label fw-bold d-block">Bạn là:</label>
+
+                        <div class="btn-group" role="group">
+                            <input type="radio" class="btn-check" name="Role" id="roleUngVien" value="UngVien" checked>
+                            <label class="btn btn-outline-primary" for="roleUngVien">Ứng viên</label>
+
+                            <input type="radio" class="btn-check" name="Role" id="roleNhaTuyenDung" value="NhaTuyenDung">
+                            <label class="btn btn-outline-success" for="roleNhaTuyenDung">Nhà tuyển dụng</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <center><label for="registerUsername" class="form-label">Tên đăng nhập</label></center>
+                        <center><input type="text" class="form-control" id="registerUsername" name="Username" placeholder="Tên đăng nhập" required /></center>
+                    </div>
+
+                    <div class="mb-3">
+                        <center><label for="registerEmail" class="form-label">Email</label></center>
+                        <center><input type="email" class="form-control" id="registerEmail" name="Email" placeholder="Email" required /></center>
+                    </div>
+
+                    <div class="mb-3">
+                        <center><label for="registerPassword" class="form-label">Mật khẩu</label></center>
+                        <center><input type="password" class="form-control" id="registerPassword" name="Password" placeholder="Mật khẩu" required /></center>
+                    </div>
+
+                    <div class="mb-4">
+                        <center><label for="registerConfirmPassword" class="form-label">Xác nhận mật khẩu</label></center>
+                        <center><input type="password" class="form-control" id="registerConfirmPassword" name="ConfirmPassword" placeholder="Xác nhận mật khẩu" required /></center>
+                    </div>
+
+                    <div class="text-center mb-4">
+                        <small>
+                            Bạn đã có tài khoản?
+                            <a href="#" id="showLoginFromRegister" class="text-primary" style="cursor:pointer;">Đăng nhập!</a>
+                        </small>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100">Đăng ký</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Modal chuyển đổi đăng nhập/đăng ký
+            var loginModalEl = document.getElementById('loginModal');
+            var registerModalEl = document.getElementById('registerModal');
+            var loginModal = bootstrap.Modal.getInstance(loginModalEl) || new bootstrap.Modal(loginModalEl);
+            var registerModal = bootstrap.Modal.getInstance(registerModalEl) || new bootstrap.Modal(registerModalEl);
+
+            document.getElementById("showRegisterFromLogin")?.addEventListener("click", function (e) {
+                e.preventDefault();
+                loginModal.hide();
+                registerModal.show();
+            });
+
+            document.getElementById("showLoginFromRegister")?.addEventListener("click", function (e) {
+                e.preventDefault();
+                registerModal.hide();
+                loginModal.show();
+            });
+        });
+    </script>
+</body>
+</html>

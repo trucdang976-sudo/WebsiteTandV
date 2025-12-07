@@ -1,0 +1,56 @@
+﻿@model List<WebTandV.Models.DICHVU>
+
+@{
+    ViewBag.Title = "Quản lý dịch vụ";
+}
+
+<h2 class="mb-4 text-center">@ViewBag.Title</h2>
+
+<div class="mb-3 text-end">
+    <a href="@Url.Action("ThemDichVu", "QuanLyDichVu", new { area = "Admin" })" class="btn btn-success">
+        + Thêm dịch vụ
+    </a>
+</div>
+
+<table class="table table-bordered table-striped table-hover align-middle">
+    <thead class="table-dark text-center">
+        <tr>
+            <th style="width:5%">STT</th>
+            <th style="width:25%">Tên gói</th>
+            <th style="width:15%">Giá ứng viên</th>
+            <th style="width:15%">Giá nhà tuyển dụng</th>
+            <th style="width:25%">Mô tả</th>
+            <th style="width:15%">Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            int stt = 1;
+            foreach (var dv in Model)
+            {
+                <tr>
+                    <td class="text-center">@stt</td>
+                    <td>@dv.TenGoi</td>
+                    <td class="text-end">@dv.GiaUngVien.ToString("N0") VNĐ</td>
+                    <td class="text-end">@dv.GiaNhaTuyenDung.ToString("N0") VNĐ</td>
+                    <td>@(!string.IsNullOrEmpty(dv.MoTa) ? dv.MoTa : "-")</td>
+                    <td class="text-center">
+                        <a href="@Url.Action("SuaDichVu", "QuanLyDichVu", new { id = dv.MaDichVu, area = "Admin" })"
+                           class="btn btn-warning btn-sm me-1">Sửa</a>
+                        <a href="@Url.Action("XoaDichVu", "QuanLyDichVu", new { id = dv.MaDichVu, area = "Admin" })"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Bạn có chắc muốn xóa dịch vụ này không?');">Xóa</a>
+                    </td>
+                </tr>
+                stt++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center">Chưa có dịch vụ nào</td>
+            </tr>
+        }
+    </tbody>
+</table>

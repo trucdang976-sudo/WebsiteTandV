@@ -1,0 +1,63 @@
+﻿@model IEnumerable<WebTandV.Models.VIECLAM>
+
+@{
+    ViewBag.Title = "Danh sách việc làm";
+    int? selectedChuDe = ViewBag.Selected as int?;
+    var chuDes = ViewBag.ChuDes as List<WebTandV.Models.CHUDE>;
+}
+
+<h2 class="mb-4">Danh sách việc làm</h2>
+
+<form method="get" class="mb-4 form-inline">
+    <label class="mr-2 font-weight-bold">Lọc theo ngành:</label>
+    <select name="chudeId" class="form-control" onchange="this.form.submit()">
+        <option value="">Tất cả</option>
+        @foreach (var c in chuDes)
+        {
+            <option value="@c.MaChuDe" @(selectedChuDe == c.MaChuDe ? "selected" : "")>@c.TenChuDe</option>
+        }
+    </select>
+</form>
+
+<table class="table table-bordered table-striped text-center">
+    <thead class="thead-dark">
+        <tr>
+            <th style="width: 25%;">Tiêu đề</th>
+            <th style="width: 18%;">Công ty</th>
+            <th style="width: 15%;">Địa điểm</th>
+            <th style="width: 12%;">Lương</th>
+            <th style="width: 15%;">Hạn nộp</th>
+            <th style="width: 15%;">Ngày đăng</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="6" class="text-danger font-weight-bold py-4">
+                    Không có việc làm nào thuộc ngành này.
+                </td>
+            </tr>
+        }
+        else
+        {
+            foreach (var job in Model)
+            {
+                <tr>
+                    <td>@job.TieuDe</td>
+                    <td>@(job.CONGTY != null ? job.CONGTY.TenCT : "Không có công ty")</td>
+                    <td>@job.DiaDiem</td>
+                    <td>@job.Luong</td>
+                    <td>@(job.HanNop.HasValue ? job.HanNop.Value.ToString("dd/MM/yyyy") : "Không")</td>
+                    <td>@(job.NgayDang.HasValue ? job.NgayDang.Value.ToString("dd/MM/yyyy") : "")</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<style>
+    table th, table td {
+        vertical-align: middle !important;
+    }
+</style>

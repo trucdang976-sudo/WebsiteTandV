@@ -1,0 +1,178 @@
+﻿@{
+    var qrUrl = Url.Content("~/Content/Images/qrthanhtoan.jpg");
+}
+
+@model WebTandV.Models.DICHVU
+
+@{
+    ViewBag.Title = "Thanh toán dịch vụ";
+
+    // Lấy role và giá theo role
+    string role = Session["UserRole"] as string ?? "UngVien";
+    decimal price = role == "NhaTuyenDung" ? Model.GiaNhaTuyenDung : Model.GiaUngVien;
+}
+
+<style>
+    .pretty-table {
+        border-collapse: separate;
+        border-spacing: 0;
+        width: 100%;
+        max-width: 750px;
+        margin: auto;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #dcdcdc;
+        background: #ffffff;
+    }
+
+        .pretty-table th {
+            background: #f2f7ff;
+            font-weight: 600;
+            padding: 14px;
+            width: 30%;
+        }
+
+        .pretty-table td {
+            padding: 14px;
+            background: #ffffff;
+        }
+
+        .pretty-table tr:not(:last-child) td,
+        .pretty-table tr:not(:last-child) th {
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .pretty-table tr:hover td {
+            background: #fafcff;
+        }
+
+    .btn-confirm {
+        background: #28a745;
+        color: #fff;
+        padding: 10px 22px;
+        border-radius: 6px;
+        border: none;
+    }
+
+    .btn-back {
+        padding: 10px 22px;
+        border-radius: 6px;
+    }
+</style>
+
+<h3 class="text-center mb-4">Thanh toán gói dịch vụ</h3>
+
+@using (Html.BeginForm("Buy", "Service", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" value="@Model.MaDichVu" />
+    <input type="hidden" name="price" value="@price" />
+
+    <table class="pretty-table">
+        <tbody>
+            <tr>
+                <th>Tên gói</th>
+                <td>@Model.TenGoi</td>
+            </tr>
+
+            <tr>
+                <th>Mô tả</th>
+                <td>@Model.MoTa</td>
+            </tr>
+
+            <tr>
+                <th>Giá</th>
+                <td>@price.ToString("N0") VNĐ</td>
+            </tr>
+
+            <tr>
+                <th>Hình thức thanh toán</th>
+                <td>
+                    <select class="form-control" name="paymentMethod" id="paymentMethod" required>
+                        <option value="">-- Chọn hình thức --</option>
+                        <option value="QR">Quét QR</option>
+                        <option value="Bank">Chuyển khoản ngân hàng</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <th>Thông tin thanh toán</th>
+                <td id="paymentInfo"></td>
+            </tr>
+
+            <tr>
+                <td colspan="2" class="text-end">
+                    <button type="submit" class="btn-confirm">Xác nhận thanh toán</button>
+                    <a href="@Url.Action("Index", "Service")" class="btn btn-secondary btn-back">Quay lại</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+}
+
+@section Scripts {
+    <script>
+
+        const qrUrl = '@qrUrl'; // Razor đã xử lý
+
+        const paymentMethod = document.getElementById("paymentMethod");
+        const paymentInfo = document.getElementById("paymentInfo");
+
+        paymentMethod.addEventListener("change", function () {
+            paymentInfo.innerHTML = "";
+
+            if (this.value === "QR") {
+                paymentInfo.innerHTML = `
+                    <p>Vui lòng quét mã QR để thanh toán:</p>
+                    <img src="${qrUrl}"
+                         style="max-width:200px; border-radius:6px; box-shadow:0 0 5px rgba(0,0,0,0.1);" />
+                `;
+            }
+            else if (this.value === "Bank") {
+                paymentInfo.innerHTML = `
+                    <p><strong>Chuyển khoản đến ngân hàng OCB – Phương Đông</strong></p>
+                    <p><strong>Số tài khoản:</strong> 816941</p>
+                    <p><strong>Chủ tài khoản:</strong> DANG THI HONG TRUC</p>
+
+                    <div class="form-group mt-2">
+                        <label>Ngân hàng của bạn</label>
+                        <select class="form-control" name="UserBank" required>
+                            <option value="">-- Chọn ngân hàng --</option>
+                            <option value="VCB">Vietcombank</option>
+                            <option value="BIDV">BIDV</option>
+                            <option value="OCB">OCB</option>
+                            <option value="Techcombank">Techcombank</option>
+                            <option value="TPBank">TPBank</option>
+                            <option value="ACB">ACB</option>
+                            <option value="VietinBank">VietinBank</option>
+                            <option value="Agribank">Agribank</option>
+                            <option value="MBBank">MB Bank</option>
+                            <option value="Sacombank">Sacombank</option>
+                            <option value="DongA">DongA Bank</option>
+                            <option value="Eximbank">Eximbank</option>
+                            <option value="HDBank">HDBank</option>
+                            <option value="SHB">SHB</option>
+                            <option value="VIB">VIB</option>
+                            <option value="NCB">NCB</option>
+                            <option value="PVcomBank">PVcomBank</option>
+                            <option value="SCB">SCB</option>
+                            <option value="Momo">Momo</option>
+                            <option value="ZaloPay">ZaloPay</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mt-2">
+                        <label>Số tài khoản của bạn</label>
+                        <input type="text" class="form-control" name="UserAccount" required placeholder="Nhập số tài khoản" />
+                    </div>
+
+                    <div class="form-group mt-2">
+                        <label>Số tiền chuyển</label>
+                        <input type="number" class="form-control" name="Amount" required value="@price" />
+                    </div>
+                `;
+            }
+        });
+    </script>
+}

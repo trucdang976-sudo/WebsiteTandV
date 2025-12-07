@@ -1,0 +1,27 @@
+﻿
+@model WebTandV.Models.DanhMucCongViec
+@{
+    ViewBag.Title = "Sửa danh mục";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2>Sửa danh mục</h2>
+<hr />
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(m => m.IdDM)
+
+    <div class="form-group">
+        <label>Tên danh mục</label>
+        @Html.TextBoxFor(m => m.TenDM, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Mô tả</label>
+        @Html.TextAreaFor(m => m.MoTa, new { @class = "form-control" })
+    </div>
+
+    <button class="btn btn-primary">Cập nhật</button>
+    <a href="@Url.Action("Index")" class="btn btn-default">Quay lại</a>
+}

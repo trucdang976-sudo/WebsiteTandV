@@ -1,0 +1,30 @@
+﻿@model WebTandV.Models.CONGTY
+@{
+    ViewBag.Title = "Chi tiết công ty";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-info">🏢 Chi tiết Nhà Tuyển Dụng</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <img src="@Model.Logo" class="img-thumbnail" style="max-width:200px" />
+    </div>
+    <div class="col-md-8">
+        <p><strong>Tên công ty:</strong> @Model.TenCT</p>
+        <p><strong>Địa chỉ:</strong> @Model.DiaChi</p>
+        <p><strong>Email:</strong> @Model.Email</p>
+        <p><strong>SĐT:</strong> @Model.SDT</p>
+        <p><strong>Website:</strong> @Model.Website</p>
+        <p><strong>Lượt xem:</strong> @Model.LuotXem</p>
+
+        <p><strong>Mô tả:</strong></p>
+        <div style="white-space: pre-line; padding:10px; border:1px solid #ddd;">
+            @Model.MoTa
+        </div>
+
+        <hr />
+        <a href="@Url.Action("Index","CongTy")" class="btn btn-secondary">⬅ Quay lại</a>
+    </div>
+</div>

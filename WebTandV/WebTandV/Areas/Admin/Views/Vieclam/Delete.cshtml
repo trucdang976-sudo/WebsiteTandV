@@ -1,0 +1,18 @@
+﻿
+@model WebTandV.Models.VIECLAM
+@{
+    ViewBag.Title = "Xóa tin tuyển dụng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-danger">⚠ Xác nhận xóa Tin Tuyển Dụng</h2>
+<hr />
+
+<p><strong>Tiêu đề:</strong> @Model.TieuDe</p>
+<p><strong>Công ty:</strong> @Model.CONGTY.TenCT</p>
+
+<form method="post">
+    <button class="btn btn-danger">Xóa</button>
+    <a href="@Url.Action("Index", "Vieclam")" class="btn btn-default">Hủy</a>
+</form>
+

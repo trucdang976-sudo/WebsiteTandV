@@ -1,0 +1,54 @@
+﻿@model List<WebTandV.Models.NOPHOSO>
+
+<h3>Danh sách đơn ứng tuyển</h3>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Ứng viên</th>
+            <th>Vị trí ứng tuyển</th>
+            <th>Ngày nộp</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <!-- Tên ứng viên -->
+                <td>@item.UNGVIEN?.HoTen</td>
+
+                <!-- Tên vị trí -->
+                <td>@item.VIECLAM?.TieuDe</td>
+
+                <!-- Ngày nộp -->
+                <td>@item.NgayNop?.ToString("dd/MM/yyyy")</td>
+
+                <!-- Trạng thái -->
+                <td>
+                    @if (item.TrangThai == "Đang duyệt")
+                    {
+                        <span class="badge bg-warning text-dark">Đang duyệt</span>
+                    }
+                    else if (item.TrangThai == "Thông qua")
+                    {
+                        <span class="badge bg-success">Thông qua</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Từ chối</span>
+                    }
+                </td>
+
+                <!-- Xem duyệt -->
+                <td>
+                    <a href="@Url.Action("DuyetHoSo", "CongTy", new { id = item.MaNop })"
+                       class="btn btn-primary btn-sm">
+                        Xem / Duyệt
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

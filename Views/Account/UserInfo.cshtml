@@ -1,0 +1,128 @@
+﻿@model object
+
+@{
+    ViewBag.Title = "Thông tin của tôi";
+
+    string role = Model is WebTandV.Models.UNGVIEN ? "UngVien" :
+                  Model is WebTandV.Models.CONGTY ? "NhaTuyenDung" :
+                  "Unknown";
+}
+
+<h3 class="mb-3">Thông tin của tôi</h3>
+
+<p>
+    Tên đăng nhập: <strong>@ViewBag.User</strong>
+</p>
+
+
+<p>
+    Email: <strong>
+        @(
+            role == "UngVien"
+                ? ((WebTandV.Models.UNGVIEN)Model).Email
+                : ((WebTandV.Models.CONGTY)Model).Email
+        )
+    </strong>
+</p>
+
+<p>
+    Dịch vụ đã mua: <strong>
+        @(
+            role == "UngVien"
+                ? (((WebTandV.Models.UNGVIEN)Model).DichVu ?? "Chưa mua")
+                : (((WebTandV.Models.CONGTY)Model).DichVu ?? "Chưa mua")
+        )
+    </strong>
+</p>
+
+<div class="card mb-3">
+    <div class="card-header">
+        <h4>Thông tin chi tiết</h4>
+    </div>
+
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Vai trò</dt>
+            <dd class="col-sm-9">@role</dd>
+
+            @if (role == "UngVien")
+            {
+                var uv = (WebTandV.Models.UNGVIEN)Model;
+
+                <dt class="col-sm-3">Họ và tên</dt>
+                <dd class="col-sm-9">@(!string.IsNullOrEmpty(uv.HoTen) ? uv.HoTen : "Chưa cập nhật")</dd>
+
+                <dt class="col-sm-3">Ngày sinh</dt>
+                <dd class="col-sm-9">@(uv.NgaySinh.HasValue ? uv.NgaySinh.Value.ToString("dd/MM/yyyy") : "Chưa cập nhật")</dd>
+
+                <dt class="col-sm-3">Giới tính</dt>
+                <dd class="col-sm-9">@(!string.IsNullOrEmpty(uv.GioiTinh) ? uv.GioiTinh : "Chưa cập nhật")</dd>
+
+                <dt class="col-sm-3">Địa chỉ</dt>
+                <dd class="col-sm-9">@(!string.IsNullOrEmpty(uv.DiaChi) ? uv.DiaChi : "Chưa cập nhật")</dd>
+
+                <dt class="col-sm-3">Số điện thoại</dt>
+                <dd class="col-sm-9">@(!string.IsNullOrEmpty(uv.SDT) ? uv.SDT : "Chưa cập nhật")</dd>
+
+                if (!string.IsNullOrEmpty(uv.CV))
+                {
+                    <dt class="col-sm-3">CV</dt>
+                    <dd class="col-sm-9"><a href="@uv.CV" target="_blank">Xem CV</a></dd>
+                }
+
+                <!-- HIỆN NÚT KHI THIẾU THÔNG TIN -->
+                if (string.IsNullOrEmpty(uv.HoTen)
+                    || !uv.NgaySinh.HasValue
+                    || string.IsNullOrEmpty(uv.GioiTinh)
+                    || string.IsNullOrEmpty(uv.DiaChi)
+                    || string.IsNullOrEmpty(uv.SDT))
+                {
+                    <a href="@Url.Action("EditUserInfo", "Account")" class="btn btn-warning mt-3">
+                        Thêm / Cập nhật thông tin
+                    </a>
+                }
+            }
+            else if (role == "NhaTuyenDung")
+            {
+                var ct = (WebTandV.Models.CONGTY)Model;
+
+                <dt class="col-sm-3">Tên công ty</dt>
+                <dd class="col-sm-9">@(!string.IsNullOrEmpty(ct.TenCT) ? ct.TenCT : "Chưa cập nhật")</dd>
+
+                <dt class="col-sm-3">Địa chỉ</dt>
+                <dd class="col-sm-9">@(!string.IsNullOrEmpty(ct.DiaChi) ? ct.DiaChi : "Chưa cập nhật")</dd>
+
+                <dt class="col-sm-3">Số điện thoại</dt>
+                <dd class="col-sm-9">@(!string.IsNullOrEmpty(ct.SDT) ? ct.SDT : "Chưa cập nhật")</dd>
+
+                <dt class="col-sm-3">Website</dt>
+                <dd class="col-sm-9">@(!string.IsNullOrEmpty(ct.Website) ? ct.Website : "Chưa cập nhật")</dd>
+            }
+        </dl>
+        <center>
+            <p><em>Lưu ý: Sau khi điền thành công thông tin sẽ khóa 7 ngày, hãy điền thông tin thật kỹ để tránh bị khóa.</em></p>
+        </center>
+    </div>
+</div>
+
+<a href="@Url.Action("Index", "Home")" class="btn btn-primary mt-3">Quay lại trang chủ</a>
+
+@section Scripts {
+    <script>
+        var phoneForm = document.querySelector("form");
+        if (phoneForm) {
+            phoneForm.addEventListener("submit", function (e) {
+                var phoneInput = document.querySelector("input[name='SoDienThoai']");
+                if (phoneInput) {
+                    var phone = phoneInput.value.trim();
+                    var phoneRegex = /^0\d{9}$/;
+                    if (!phoneRegex.test(phone)) {
+                        e.preventDefault();
+                        alert("Số điện thoại phải là 10 số và bắt đầu bằng 0.");
+                        phoneInput.focus();
+                    }
+                }
+            });
+        }
+    </script>
+}

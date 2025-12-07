@@ -1,0 +1,53 @@
+﻿@model List<WebTandV.Models.VIECLAM>
+
+@{
+    ViewBag.Title = "Quản lý tin tuyển dụng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-primary">📢 Danh sách tin tuyển dụng</h2>
+<hr />
+
+<table class="table table-bordered table-hover">
+    <thead class="bg-primary" style="color: white;">
+        <tr>
+            <th style="width:60px;">Mã</th>
+            <th>Tiêu đề</th>
+            <th>Công ty</th>
+            <th>Chủ đề</th>
+            <th>Lương</th>
+            <th>Địa điểm</th>
+            <th>Hạn nộp</th>
+            <th>Ngày đăng</th>
+            <th style="width:180px;">Hành động</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MaVL</td>
+                <td>@item.TieuDe</td>
+                <td>@item.CONGTY?.TenCT</td>
+                <td>@item.CHUDE?.TenChuDe</td>
+                <td>@item.Luong</td>
+                <td>@item.DiaDiem</td>
+                <td>@(item.HanNop.HasValue ? item.HanNop.Value.ToString("dd/MM/yyyy") : "")</td>
+                <td>@(item.NgayDang.HasValue ? item.NgayDang.Value.ToString("dd/MM/yyyy") : "")</td>
+
+                <td>
+                    <a href="@Url.Action("Details","ViecLam", new { id = item.MaVL })"
+                       class="btn btn-info btn-sm">Xem</a>
+
+                    <a href="@Url.Action("Edit","ViecLam", new { id = item.MaVL })"
+                       class="btn btn-warning btn-sm">Sửa</a>
+
+                    <a href="@Url.Action("Delete","ViecLam", new { id = item.MaVL })"
+                       onclick="return confirm('Bạn có chắc muốn xoá tin này?')"
+                       class="btn btn-danger btn-sm">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

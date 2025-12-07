@@ -1,0 +1,63 @@
+﻿@{
+    Layout = null;
+    ViewBag.Title = "Đăng nhập Admin";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            height: 100vh;
+            background-image: url('../../../../content/images/kich-hoat-hoac-vo-hieu-hoa-tai-khoan-administrator-640.jpg');
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-card {
+            background-color: rgba(255, 255, 255, 0.9); /* Nền trắng mờ */
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            width: 400px;
+        }
+
+            .login-card img {
+                width: 100px;
+                height: 100px;
+                margin-bottom: 1rem;
+            }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container d-flex justify-content-center align-items-center" style="height:100vh;">
+        <div class="card shadow-sm p-4" style="width: 400px;">
+            <h3 class="text-center mb-4">Đăng nhập Admin</h3>
+
+            @using (Html.BeginForm("Login", "Home", FormMethod.Post, new { @class = "needs-validation" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label class="form-label">Tên đăng nhập</label>
+                    <input type="text" name="username" class="form-control" placeholder="Nhập tên đăng nhập" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Mật khẩu</label>
+                    <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu" required />
+                </div>
+                if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+                }
+                <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+            }
+        </div>
+    </div>
+</body>
+</html>

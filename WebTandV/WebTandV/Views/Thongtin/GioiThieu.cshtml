@@ -1,0 +1,86 @@
+﻿@{
+    ViewBag.Title = "Giới thiệu - T&V";
+    Layout = null;  // Không dùng layout chung
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background-color: #f1f9ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #0a2e66;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+            header h1 {
+                font-weight: 700;
+                letter-spacing: 2px;
+            }
+
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem 3rem;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgb(10 46 102 / 0.1);
+        }
+
+        h2 {
+            border-bottom: 3px solid #0a2e66;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .btn-back {
+            margin-top: 2rem;
+            background-color: #0a2e66;
+            color: white;
+            border-radius: 5px;
+            padding: 0.5rem 1.5rem;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+            .btn-back:hover {
+                background-color: #06345a;
+                color: #fff;
+                text-decoration: none;
+            }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>T&V Tuyển dụng</h1>
+    </header>
+
+    <section class="content">
+        <h2>Giới thiệu về T&V</h2>
+        <p>T&V là nền tảng tuyển dụng nhân sự trực tuyến hàng đầu, kết nối hiệu quả giữa nhà tuyển dụng và ứng viên.</p>
+        <p>Với mục tiêu giúp doanh nghiệp tìm kiếm nhân tài nhanh chóng, đồng thời tạo điều kiện để ứng viên phát triển sự nghiệp, chúng tôi cam kết cung cấp dịch vụ minh bạch, tiện lợi và hiệu quả nhất.</p>
+        <p>Từ những startup đến các tập đoàn lớn, hàng ngàn công ty đã tin tưởng sử dụng dịch vụ của T&V để tìm kiếm những nhân sự phù hợp nhất.</p>
+
+        <center><a href="javascript:history.back()" class="btn-back">← Quay lại</a></center>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

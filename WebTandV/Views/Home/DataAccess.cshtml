@@ -1,0 +1,85 @@
+﻿@{
+    ViewBag.Title = "Dữ liệu truy cập";
+    Layout = null; // hoặc thay bằng layout của bạn
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            background-image: url('../../content/images/hinh-anh-recruitment-dep_012646661.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+
+        body {
+            display: flex;
+            justify-content: center; /* căn giữa ngang */
+            align-items: center; /* căn giữa dọc */
+            min-height: 100vh;
+            padding: 1rem;
+            flex-direction: column;
+            background-color: rgba(0, 0, 0, 0.3); /* Tạo lớp phủ tối nhẹ cho dễ đọc */
+            background-blend-mode: darken;
+        }
+
+        .card-custom {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgb(0 0 0 / 0.2);
+            text-align: center;
+            backdrop-filter: saturate(180%) blur(15px);
+            max-width: 420px;
+            width: 100%;
+            padding: 2rem 2.5rem;
+        }
+
+        .btn-back {
+            margin-top: 1.8rem;
+        }
+
+        h3 {
+            color: #007bff;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            letter-spacing: 1.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-custom p-4 p-sm-3 p-md-4">
+        <h3>@ViewBag.Title</h3>
+
+        <div>
+            <div class="fw-semibold text-secondary fs-5">Số lượt truy cập trang chủ hiện tại:</div>
+            <div class="fs-3 fw-bold text-dark my-3">@ViewBag.VisitCount</div>
+        </div>
+
+        <div>
+            <div class="fw-semibold text-secondary fs-5">Thời gian truy cập mới nhất:</div>
+            <div class="fs-3 fw-bold text-dark my-3">
+                @(ViewBag.LastAccessTime != null
+                    ? ((DateTime)ViewBag.LastAccessTime).ToString("HH:mm:ss dd/MM/yyyy")
+                    : "Chưa có truy cập nào")
+            </div>
+        </div>
+
+        <a href="/" class="btn btn-primary btn-back fw-semibold" title="Quay lại trang chủ">← Quay lại trang chủ</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

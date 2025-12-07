@@ -1,0 +1,46 @@
+﻿@model List<WebTandV.Models.MuaDichVu>
+
+@{
+    ViewBag.Title = "Danh sách dịch vụ đã mua";
+}
+
+<h2 class="mb-4 text-center">@ViewBag.Title</h2>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>STT</th>
+                <th>Tên dịch vụ</th>
+                <th>Giá (VNĐ)</th>
+                <th>Ngày mua</th>
+                <th>Hình thức thanh toán</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int stt = 1;
+            }
+            @foreach (var item in Model.OrderByDescending(m => m.NgayMua))
+            {
+                <tr>
+                    <td>@stt</td>
+                    <td>@item.TenGoi</td>
+                    <td>@item.Gia.ToString("N0")</td>
+                    <td>@item.NgayMua.ToString("HH:mm dd/MM/yyyy")</td>
+                    <td>@item.HinhThucThanhToan</td>
+                </tr>
+                stt++;
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info text-center">
+        Bạn chưa mua dịch vụ nào.
+    </div>
+}
+
+<a href="@Url.Action("Index", "Service")" class="btn btn-primary mt-3">← Quay lại danh sách dịch vụ</a>

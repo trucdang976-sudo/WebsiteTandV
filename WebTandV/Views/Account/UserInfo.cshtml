@@ -1,0 +1,164 @@
+﻿@model WebTandV.Controllers.UserModel
+
+@{
+    ViewBag.Title = "Thông tin của tôi";
+}
+
+<h3>Thông tin của tôi</h3>
+
+<p>Xin chào, <strong>@Model?.Username</strong></p>
+<p>Email: <strong>@Model?.Email</strong></p>
+
+@if (string.IsNullOrEmpty(Model?.Role))
+{
+    <h4>Thêm thông tin</h4>
+    @using (Html.BeginForm("UserInfo", "Account", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        <div class="mb-3">
+            <label for="Role">Vai trò:</label>
+            <select id="Role" name="Role" class="form-select" required onchange="showRoleFields(this.value)">
+                <option value="">Chọn</option>
+                <option value="UngVien">Ứng viên</option>
+                <option value="NhaTuyenDung">Nhà tuyển dụng</option>
+            </select>
+        </div>
+
+        <!-- Các phần form nhập thông tin  -->
+
+        <button type="submit" class="btn btn-success">Lưu</button>
+        <a href="@Url.Action("UserInfo", "Account")" class="btn btn-secondary">Hủy</a>
+    }
+}
+else
+{
+    <h4>Thông tin đã hoàn thiện</h4>
+    <dl class="row">
+        <dt class="col-sm-3">Vai trò</dt>
+        <dd class="col-sm-9">@Model.Role</dd>
+
+        @if (Model.Role == "UngVien")
+        {
+            <dt class="col-sm-3">Họ và tên</dt>
+            <dd class="col-sm-9">@Model.HoTen</dd>
+
+            <dt class="col-sm-3">Ngày sinh</dt>
+            <dd class="col-sm-9">@Model.NgaySinh?.ToString("dd/MM/yyyy")</dd>
+
+            <dt class="col-sm-3">Giới tính</dt>
+            <dd class="col-sm-9">@Model.GioiTinh</dd>
+
+            <dt class="col-sm-3">Địa chỉ</dt>
+            <dd class="col-sm-9">@Model.DiaChi</dd>
+
+            <dt class="col-sm-3">Số điện thoại</dt>
+            <dd class="col-sm-9">@Model.SoDienThoai</dd>
+
+            @if (!string.IsNullOrEmpty(Model.AnhUngVienPath))
+            {
+                <dt class="col-sm-3">Ảnh đại diện</dt>
+                <dd class="col-sm-9">
+                    <img src="@Model.AnhUngVienPath" alt="Ảnh đại diện" style="max-width: 150px;" />
+                </dd>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.CvPath))
+            {
+                <dt class="col-sm-3">CV</dt>
+                <dd class="col-sm-9">
+                    <a href="@Model.CvPath" target="_blank">Xem CV</a>
+                </dd>
+            }
+        }
+        else if (Model.Role == "NhaTuyenDung")
+        {
+            <dt class="col-sm-3">Tên công ty</dt>
+            <dd class="col-sm-9">@Model.TenCongTy</dd>
+
+            <dt class="col-sm-3">Tên người điều hành</dt>
+            <dd class="col-sm-9">@Model.TenNguoiDieuHanh</dd>
+
+            <dt class="col-sm-3">Địa chỉ trụ sở</dt>
+            <dd class="col-sm-9">@Model.DiaChiTruSo</dd>
+
+            <dt class="col-sm-3">Số chi nhánh</dt>
+            <dd class="col-sm-9">@Model.SoChiNhanh</dd>
+
+            <dt class="col-sm-3">Năm bắt đầu</dt>
+            <dd class="col-sm-9">@Model.NamBatDau</dd>
+
+            <dt class="col-sm-3">Mã số thuế</dt>
+            <dd class="col-sm-9">@Model.MaSoThue</dd>
+
+            @if (!string.IsNullOrEmpty(Model.AnhNhaTuyenDungPath))
+            {
+                <dt class="col-sm-3">Ảnh đại diện</dt>
+                <dd class="col-sm-9">
+                    <img src="@Model.AnhNhaTuyenDungPath" alt="Ảnh đại diện" style="max-width: 150px;" />
+                </dd>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.FileChungThucPath))
+            {
+                <dt class="col-sm-3">File chứng thực</dt>
+                <dd class="col-sm-9">
+                    <a href="@Model.FileChungThucPath" target="_blank">Xem file</a>
+                </dd>
+            }
+        }
+
+        <dt class="col-sm-3">Ngày hoàn thành</dt>
+        <dd class="col-sm-9">@Model.InfoCompletedDate?.ToString("dd/MM/yyyy")</dd>
+    </dl>
+
+    @{
+        bool canEdit = false;
+        if (Model.InfoCompletedDate != null)
+        {
+            canEdit = (DateTime.Now - Model.InfoCompletedDate.Value).TotalDays >= 7;
+        }
+    }
+
+    @if (canEdit)
+    {
+        <a href="@Url.Action("EditUserInfo", "Account")" class="btn btn-warning">Sửa thông tin</a>
+    }
+    else
+    {
+        <button class="btn btn-secondary" disabled title="Chỉ được sửa sau 7 ngày">Sửa thông tin</button>
+    }
+}
+
+<a href="@Url.Action("Index", "Home")" class="btn btn-primary mt-3">Quay lại trang chủ</a>
+
+@section Scripts {
+    <script>
+        function showRoleFields(role) {
+            document.getElementById("UngVienFields").style.display = role === "UngVien" ? "block" : "none";
+            document.getElementById("NhaTuyenDungFields").style.display = role === "NhaTuyenDung" ? "block" : "none";
+        }
+
+        // Nếu người dùng đã chọn role thì show tương ứng
+        var selectedRole = @Html.Raw(Json.Encode(Model?.Role));
+        if (selectedRole === "UngVien") {
+            showRoleFields("UngVien");
+            document.getElementById("Role").value = "UngVien";
+        } else if (selectedRole === "NhaTuyenDung") {
+            showRoleFields("NhaTuyenDung");
+            document.getElementById("Role").value = "NhaTuyenDung";
+        }
+
+        // Validate số điện thoại khi submit
+        document.querySelector("form").addEventListener("submit", function (e) {
+            var phoneInput = document.querySelector("input[name='SoDienThoai']");
+            if (phoneInput && phoneInput.style.display !== "none") {
+                var phone = phoneInput.value.trim();
+                var phoneRegex = /^0\d{9}$/; // bắt đầu 0 + 9 số
+                if (!phoneRegex.test(phone)) {
+                    e.preventDefault();
+                    alert("Số điện thoại phải là 10 số và bắt đầu bằng số 0. Vui lòng nhập lại.");
+                    phoneInput.focus();
+                }
+            }
+        });
+    </script>
+}

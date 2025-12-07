@@ -1,0 +1,25 @@
+﻿@{
+    ViewBag.Title = "Đánh giá";
+}
+
+<h2>Đánh giá trải nghiệm</h2>
+
+<form method="post" action="@Url.Action("Review", "Account")">
+    <div class="mb-3">
+        <label for="rating" class="form-label">Đánh giá (1-5):</label>
+        <select id="rating" name="Rating" class="form-select" required>
+            <option value="">Chọn</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="comment" class="form-label">Bình luận:</label>
+        <textarea id="comment" name="Comment" class="form-control" rows="3"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Gửi đánh giá</button>
+</form>
+

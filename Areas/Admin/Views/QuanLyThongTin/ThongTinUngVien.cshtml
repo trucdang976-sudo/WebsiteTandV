@@ -1,0 +1,85 @@
+﻿@model List<WebTandV.Models.UserModel>
+
+@{
+    ViewBag.Title = "Quản lý thông tin ứng viên";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Tên đăng nhập</th>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Số điện thoại</th>
+            <th>Ngày hoàn thành</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var uv in Model)
+        {
+            <tr>
+                <td>@uv.Username</td>
+                <td>@(!string.IsNullOrEmpty(uv.HoTen) ? uv.HoTen : "Chưa cập nhật")</td>
+                <td>@(!string.IsNullOrEmpty(uv.Email) ? uv.Email : "Chưa cập nhật")</td>
+                <td>@(!string.IsNullOrEmpty(uv.SoDienThoai) ? uv.SoDienThoai : "Chưa cập nhật")</td>
+                <td>@((uv.InfoCompletedDate.HasValue) ? uv.InfoCompletedDate.Value.ToString("dd/MM/yyyy") : "Chưa cập nhật")</td>
+                <td>
+                    <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#viewModal_@uv.Username">Xem</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@* Modal đặt ngoài table *@
+@foreach (var uv in Model)
+{
+    <div class="modal fade" id="viewModal_@uv.Username" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content p-4">
+                <div class="modal-header">
+                    <h5 class="modal-title">Thông tin ứng viên: @uv.Username</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <dl class="row">
+                        <dt class="col-sm-3">Họ tên</dt>
+                        <dd class="col-sm-9">@(!string.IsNullOrEmpty(uv.HoTen) ? uv.HoTen : "Chưa cập nhật")</dd>
+
+                        <dt class="col-sm-3">Ngày sinh</dt>
+                        <dd class="col-sm-9">@((uv.NgaySinh.HasValue) ? uv.NgaySinh.Value.ToString("dd/MM/yyyy") : "Chưa cập nhật")</dd>
+
+                        <dt class="col-sm-3">Giới tính</dt>
+                        <dd class="col-sm-9">@(!string.IsNullOrEmpty(uv.GioiTinh) ? uv.GioiTinh : "Chưa cập nhật")</dd>
+
+                        <dt class="col-sm-3">Địa chỉ</dt>
+                        <dd class="col-sm-9">@(!string.IsNullOrEmpty(uv.DiaChi) ? uv.DiaChi : "Chưa cập nhật")</dd>
+
+                        <dt class="col-sm-3">Số điện thoại</dt>
+                        <dd class="col-sm-9">@(!string.IsNullOrEmpty(uv.SoDienThoai) ? uv.SoDienThoai : "Chưa cập nhật")</dd>
+
+                        @if (!string.IsNullOrEmpty(uv.AnhUngVienPath))
+                        {
+                            <dt class="col-sm-3">Ảnh đại diện</dt>
+                            <dd class="col-sm-9">
+                                <img src="@uv.AnhUngVienPath" style="max-width:150px;" />
+                            </dd>
+                        }
+
+                        @if (!string.IsNullOrEmpty(uv.CvPath))
+                        {
+                            <dt class="col-sm-3">CV</dt>
+                            <dd class="col-sm-9"><a href="@uv.CvPath" target="_blank">Xem CV</a></dd>
+                        }
+                    </dl>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}

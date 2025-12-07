@@ -1,0 +1,757 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|c:\\users\\hong truc\\downloads\\webtandv\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\views\\account\\userinfo.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:views\\account\\userinfo.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\views\\account\\review.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:views\\account\\review.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\SQLQuery1.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SQLQuery1.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\views\\vieclam\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:views\\vieclam\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\app_start\\routeconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:app_start\\routeconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\global.asax.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:global.asax.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\models\\websitedbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:models\\websitedbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\controllers\\vieclamcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:controllers\\vieclamcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\content\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:content\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\models\\congty.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:models\\congty.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\models\\vieclam.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:models\\vieclam.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\models\\taikhoan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:models\\taikhoan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\models\\ungvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:models\\ungvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\models\\model1.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:models\\model1.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\models\\model1.context.tt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:models\\model1.context.tt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\views\\tintuyendung\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:views\\tintuyendung\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\controllers\\tintuyendungcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:controllers\\tintuyendungcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\controllers\\congtycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:controllers\\congtycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\views\\congty\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:views\\congty\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\controllers\\thongtincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:controllers\\thongtincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\models\\chude.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:models\\chude.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\models\\tintuc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:models\\tintuc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\models\\nophoso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:models\\nophoso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\models\\model1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:models\\model1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\views\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:views\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\models\\model1.edmx.diagram||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:models\\model1.edmx.diagram||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\models\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:models\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\views\\home\\dataaccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:views\\home\\dataaccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\views\\thongtin\\gioithieu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:views\\thongtin\\gioithieu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\views\\thongtin\\huongdansudung.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:views\\thongtin\\huongdansudung.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\views\\thongtin\\chinhsachbaomat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:views\\thongtin\\chinhsachbaomat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\views\\thongtin\\dieukhoandichvu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:views\\thongtin\\dieukhoandichvu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\views\\home\\contact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:views\\home\\contact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\views\\home\\about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:views\\home\\about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\properties\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10FA041E-91A6-47DA-AD57-C82B3C044C9E}|WebTandV.csproj|solutionrelative:properties\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 200,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            }
+          ]
+        },
+        {
+          "DockedHeight": 58,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            }
+          ]
+        },
+        {
+          "DockedHeight": 77,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAFAAAAAAAAAAAAAAAGMAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-25T06:53:45.666Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SQLQuery1.sql",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\SQLQuery1.sql",
+              "RelativeDocumentMoniker": "SQLQuery1.sql",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\SQLQuery1.sql",
+              "RelativeToolTip": "SQLQuery1.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2025-12-04T17:55:40.758Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Controllers\\AccountController.cs",
+              "ViewState": "AgIAAKYAAAAAAAAAAAAAwL4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-04T21:15:54.327Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "UserInfo.cshtml",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Account\\UserInfo.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\UserInfo.cshtml",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Account\\UserInfo.cshtml",
+              "RelativeToolTip": "Views\\Account\\UserInfo.cshtml",
+              "ViewState": "AgIAAHgAAAAAAAAAAAAqwKQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-04T21:25:10.87Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "RouteConfig.cs",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\App_Start\\RouteConfig.cs",
+              "RelativeDocumentMoniker": "App_Start\\RouteConfig.cs",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\App_Start\\RouteConfig.cs",
+              "RelativeToolTip": "App_Start\\RouteConfig.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-04T22:26:39.301Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\ViecLam\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\ViecLam\\Index.cshtml",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\ViecLam\\Index.cshtml",
+              "RelativeToolTip": "Views\\ViecLam\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-25T09:28:35.627Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "Views\\_ViewStart.cshtml",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-04T22:55:21.722Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAJwAAAAAAAAAAAAAALsAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-25T06:49:42.436Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Global.asax.cs",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Global.asax.cs",
+              "RelativeDocumentMoniker": "Global.asax.cs",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Global.asax.cs",
+              "RelativeToolTip": "Global.asax.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAACoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-25T09:45:53.073Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Controllers\\HomeController.cs",
+              "ViewState": "AgIAACgAAAAAAAAAAAAQwFsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-25T06:55:57.079Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Review.cshtml",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Account\\Review.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\Review.cshtml",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Account\\Review.cshtml",
+              "RelativeToolTip": "Views\\Account\\Review.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-05T00:55:44.352Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ViecLamController.cs",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Controllers\\ViecLamController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ViecLamController.cs",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Controllers\\ViecLamController.cs",
+              "RelativeToolTip": "Controllers\\ViecLamController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-25T09:01:48.345Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Site.css",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Content\\Site.css",
+              "RelativeDocumentMoniker": "Content\\Site.css",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Content\\Site.css",
+              "RelativeToolTip": "Content\\Site.css",
+              "ViewState": "AgIAANMAAAAAAAAAAAAowP8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-11-29T19:19:40.157Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "WebsiteDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\WebsiteDbContext.cs",
+              "RelativeDocumentMoniker": "Models\\WebsiteDbContext.cs",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\WebsiteDbContext.cs",
+              "RelativeToolTip": "Models\\WebsiteDbContext.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAgwBQAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-29T19:25:31.269Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "TinTuyenDungController.cs",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Controllers\\TinTuyenDungController.cs",
+              "RelativeDocumentMoniker": "Controllers\\TinTuyenDungController.cs",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Controllers\\TinTuyenDungController.cs",
+              "RelativeToolTip": "Controllers\\TinTuyenDungController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFsAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-04T17:35:47.581Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "UNGVIEN.cs",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\UNGVIEN.cs",
+              "RelativeDocumentMoniker": "Models\\UNGVIEN.cs",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\UNGVIEN.cs",
+              "RelativeToolTip": "Models\\UNGVIEN.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-04T15:16:48.148Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "TAIKHOAN.cs",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\TAIKHOAN.cs",
+              "RelativeDocumentMoniker": "Models\\TAIKHOAN.cs",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\TAIKHOAN.cs",
+              "RelativeToolTip": "Models\\TAIKHOAN.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAYwB4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-29T23:55:43.167Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "VIECLAM.cs",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\VIECLAM.cs",
+              "RelativeDocumentMoniker": "Models\\VIECLAM.cs",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\VIECLAM.cs",
+              "RelativeToolTip": "Models\\VIECLAM.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAYwB0AAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-04T15:16:49.535Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "CONGTY.cs",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\CONGTY.cs",
+              "RelativeDocumentMoniker": "Models\\CONGTY.cs",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\CONGTY.cs",
+              "RelativeToolTip": "Models\\CONGTY.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-04T15:16:39.451Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\TinTuyenDung\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\TinTuyenDung\\Index.cshtml",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\TinTuyenDung\\Index.cshtml",
+              "RelativeToolTip": "Views\\TinTuyenDung\\Index.cshtml",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAAFMAAABaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-04T18:08:16.132Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Model1.Context.tt",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\Model1.Context.tt",
+              "RelativeDocumentMoniker": "Models\\Model1.Context.tt",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\Model1.Context.tt",
+              "RelativeToolTip": "Models\\Model1.Context.tt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2025-12-04T19:30:23.754Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Model1.edmx [Diagram1]",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\Model1.edmx",
+              "RelativeDocumentMoniker": "Models\\Model1.edmx",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\Model1.edmx [Diagram1]",
+              "RelativeToolTip": "Models\\Model1.edmx [Diagram1]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001116|",
+              "WhenOpened": "2025-12-02T08:41:16.263Z",
+              "EditorCaption": " [Diagram1]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "CongTyController.cs",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Controllers\\CongTyController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CongTyController.cs",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Controllers\\CongTyController.cs",
+              "RelativeToolTip": "Controllers\\CongTyController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-04T17:35:58.24Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\CongTy\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\CongTy\\Index.cshtml",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\CongTy\\Index.cshtml",
+              "RelativeToolTip": "Views\\CongTy\\Index.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAEkAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-04T17:57:12.822Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "ThongTinController.cs",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Controllers\\ThongTinController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ThongTinController.cs",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Controllers\\ThongTinController.cs",
+              "RelativeToolTip": "Controllers\\ThongTinController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-02T06:14:30.832Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "CHUDE.cs",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\CHUDE.cs",
+              "RelativeDocumentMoniker": "Models\\CHUDE.cs",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\CHUDE.cs",
+              "RelativeToolTip": "Models\\CHUDE.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-04T15:16:20.475Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "TINTUC.cs",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\TINTUC.cs",
+              "RelativeDocumentMoniker": "Models\\TINTUC.cs",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\TINTUC.cs",
+              "RelativeToolTip": "Models\\TINTUC.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-04T15:16:45.879Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "NOPHOSO.cs",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\NOPHOSO.cs",
+              "RelativeDocumentMoniker": "Models\\NOPHOSO.cs",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\NOPHOSO.cs",
+              "RelativeToolTip": "Models\\NOPHOSO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-04T15:16:43.751Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Model1.cs",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\Model1.cs",
+              "RelativeDocumentMoniker": "Models\\Model1.cs",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\Model1.cs",
+              "RelativeToolTip": "Models\\Model1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-04T15:16:42.689Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Web.config",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Web.config",
+              "RelativeDocumentMoniker": "Views\\Web.config",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Web.config",
+              "RelativeToolTip": "Views\\Web.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2025-12-02T08:21:54.185Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Model1.edmx.diagram",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\Model1.edmx.diagram",
+              "RelativeDocumentMoniker": "Models\\Model1.edmx.diagram",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\Model1.edmx.diagram",
+              "RelativeToolTip": "Models\\Model1.edmx.diagram",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-12-02T08:52:59.268Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Web.config",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Web.config",
+              "RelativeDocumentMoniker": "Web.config",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Web.config",
+              "RelativeToolTip": "Web.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2025-11-25T08:48:43.028Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "HomeViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\HomeViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\HomeViewModel.cs",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Models\\HomeViewModel.cs",
+              "RelativeToolTip": "Models\\HomeViewModel.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAiwBAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-25T06:55:37.902Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "DataAccess.cshtml",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Home\\DataAccess.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\DataAccess.cshtml",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Home\\DataAccess.cshtml",
+              "RelativeToolTip": "Views\\Home\\DataAccess.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-29T22:15:12.551Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "ChinhSachBaoMat.cshtml",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Thongtin\\ChinhSachBaoMat.cshtml",
+              "RelativeDocumentMoniker": "Views\\Thongtin\\ChinhSachBaoMat.cshtml",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Thongtin\\ChinhSachBaoMat.cshtml",
+              "RelativeToolTip": "Views\\Thongtin\\ChinhSachBaoMat.cshtml",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAUwFcAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T06:11:30.021Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "HuongDanSuDung.cshtml",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Thongtin\\HuongDanSuDung.cshtml",
+              "RelativeDocumentMoniker": "Views\\Thongtin\\HuongDanSuDung.cshtml",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Thongtin\\HuongDanSuDung.cshtml",
+              "RelativeToolTip": "Views\\Thongtin\\HuongDanSuDung.cshtml",
+              "ViewState": "AgIAADIAAAAAAAAAAAAUwGYAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T06:10:59.071Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "GioiThieu.cshtml",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Thongtin\\GioiThieu.cshtml",
+              "RelativeDocumentMoniker": "Views\\Thongtin\\GioiThieu.cshtml",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Thongtin\\GioiThieu.cshtml",
+              "RelativeToolTip": "Views\\Thongtin\\GioiThieu.cshtml",
+              "ViewState": "AgIAADMAAAAAAAAAAAAYwFAAAABcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T06:10:27.729Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "DieuKhoanDichVu.cshtml",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Thongtin\\DieuKhoanDichVu.cshtml",
+              "RelativeDocumentMoniker": "Views\\Thongtin\\DieuKhoanDichVu.cshtml",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Thongtin\\DieuKhoanDichVu.cshtml",
+              "RelativeToolTip": "Views\\Thongtin\\DieuKhoanDichVu.cshtml",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAUwGEAAABcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T06:11:50.549Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "Error.cshtml",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Shared\\Error.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\Error.cshtml",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Shared\\Error.cshtml",
+              "RelativeToolTip": "Views\\Shared\\Error.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T06:06:06.307Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "Contact.cshtml",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Home\\Contact.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Contact.cshtml",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Home\\Contact.cshtml",
+              "RelativeToolTip": "Views\\Home\\Contact.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-25T06:53:47.207Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "About.cshtml",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Home\\About.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\About.cshtml",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Views\\Home\\About.cshtml",
+              "RelativeToolTip": "Views\\Home\\About.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-25T06:53:48.563Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "AssemblyInfo.cs",
+              "DocumentMoniker": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Properties\\AssemblyInfo.cs",
+              "RelativeDocumentMoniker": "Properties\\AssemblyInfo.cs",
+              "ToolTip": "C:\\Users\\HONG TRUC\\Downloads\\WebTandV\\Properties\\AssemblyInfo.cs",
+              "RelativeToolTip": "Properties\\AssemblyInfo.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAAwA0AAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-25T09:35:24.155Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+﻿
+@model List<WebTandV.Models.UNGVIEN>
+@{
+    ViewBag.Title = "Quản lý ứng viên";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-primary">📋 Danh sách ứng viên</h2>
+<hr />
+
+<table class="table table-bordered table-hover">
+    <thead class="bg-primary" style="color: white;">
+        <tr>
+            <th style="width:80px;">Mã UV</th>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>SĐT</th>
+            <th>Ngày tạo</th>
+            <th style="width:160px;">Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var uv in Model)
+        {
+            <tr>
+                <td>@uv.MaUV</td>
+                <td>@uv.HoTen</td>
+                <td>@uv.Email</td>
+                <td>@uv.SDT</td>
+                <td>@(uv.NgayTao?.ToString("dd/MM/yyyy") ?? "")</td>
+                <td>
+                    <a href="@Url.Action("Details","UngVien", new { id = uv.MaUV })"
+                       class="btn btn-info btn-sm">
+                        Xem
+                    </a>
+
+                    <a href="@Url.Action("Delete","UngVien", new { id = uv.MaUV })"
+                       onclick="return confirm('Bạn có chắc muốn xoá ứng viên này?')"
+                       class="btn btn-danger btn-sm">
+                        Xóa
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

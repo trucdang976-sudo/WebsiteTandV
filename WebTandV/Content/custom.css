@@ -1,0 +1,123 @@
+﻿/* Khoảng cách giữa các item trong navbar khi dùng flex-row */
+.navbar-nav.flex-row > .nav-item {
+    margin-right: 15px;
+}
+
+/* Logo cao tối đa 40px */
+.navbar-brand img {
+    max-height: 40px;
+}
+
+/* Style chung cho modal */
+.modal-content {
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* Modal header và footer không có viền */
+.modal-header, .modal-footer {
+    border: none;
+}
+
+/* Nút primary và success tùy chỉnh màu và bỏ viền */
+.btn-primary {
+    background-color: #007bff;
+    border: none;
+}
+
+.btn-success {
+    background-color: #28a745;
+    border: none;
+}
+
+/* Hiệu ứng focus cho input */
+.form-control:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+}
+
+/* Text primary nét đậm */
+.text-primary {
+    font-weight: 600;
+}
+
+    /* Hover effect cho text primary */
+    .text-primary:hover {
+        text-decoration: underline;
+        color: #0056b3;
+    }
+
+/* Căn giữa tiêu đề modal */
+.modal-header {
+    justify-content: center !important;
+    border: none !important;
+    position: relative; /* Để nút đóng modal tuyệt đối không ảnh hưởng */
+}
+
+/* Nút đóng modal ở góc trên phải */
+.btn-close {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+}
+
+/* Các input form rộng full, có padding và box-sizing chuẩn */
+.form-control {
+    width: 100% !important;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    box-sizing: border-box;
+}
+
+/* Nếu vẫn dùng form-floating, giữ padding input & label */
+.form-floating input.form-control {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    box-sizing: border-box;
+}
+
+/* Căn giữa phần text chuyển modal */
+.text-center small {
+    display: block;
+    text-align: center;
+}
+
+/* Nút submit rộng 100%, font size lớn, padding hợp lý */
+button.btn {
+    width: 100%;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 0.6rem 0;
+}
+
+/* Dòng chữ chạy marquee */
+.marquee {
+    overflow: hidden;
+    position: relative;
+    white-space: nowrap;
+    background-color: #ffc107; /* Màu vàng Bootstrap warning */
+    color: #212529; /* text-dark */
+    padding: 8px 0;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+    .marquee span {
+        display: inline-block;
+        padding-left: 100%;
+        animation: marquee 15s linear infinite;
+    }
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+/* Đảm bảo navbar dropdown đúng z-index */
+.dropdown-menu {
+    z-index: 1050;
+}

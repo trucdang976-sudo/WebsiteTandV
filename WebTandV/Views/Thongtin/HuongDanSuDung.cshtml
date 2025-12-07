@@ -1,0 +1,108 @@
+﻿@{
+    ViewBag.Title = "Hướng dẫn sử dụng dịch vụ - T&V";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background-color: #fff9f1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #6a3b00;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+            header h1 {
+                font-weight: 700;
+                letter-spacing: 2px;
+            }
+
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem 3rem;
+            border-radius: 12px;
+            box-shadow: 0 0 18px rgba(106,59,0,0.15);
+        }
+
+        h2 {
+            border-bottom: 3px solid #6a3b00;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h4 {
+            margin-top: 1.5rem;
+            color: #8a5b00;
+        }
+
+        ol {
+            font-size: 1.1rem;
+            margin-left: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+            ol li {
+                margin-bottom: 0.8rem;
+            }
+
+        .btn-back {
+            margin-top: 2rem;
+            background-color: #6a3b00;
+            color: white;
+            border-radius: 6px;
+            padding: 0.5rem 1.6rem;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+            .btn-back:hover {
+                background-color: #4c2700;
+                color: #fff;
+                text-decoration: none;
+            }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>T&V Tuyển dụng</h1>
+    </header>
+
+    <section class="content">
+        <h2>Hướng dẫn sử dụng dịch vụ T&V</h2>
+
+        <h4>Đối với Nhà tuyển dụng:</h4>
+        <ol>
+            <li>Đăng ký tài khoản nhà tuyển dụng trên hệ thống.</li>
+            <li>Tạo và đăng tin tuyển dụng chi tiết, rõ ràng.</li>
+            <li>Chờ nhận hồ sơ ứng viên phù hợp được gửi về.</li>
+            <li>Liên hệ, phỏng vấn và lựa chọn nhân sự phù hợp nhất.</li>
+        </ol>
+
+        <h4>Đối với Ứng viên:</h4>
+        <ol>
+            <li>Đăng ký tài khoản ứng viên và hoàn thiện hồ sơ cá nhân.</li>
+            <li>Tìm kiếm các tin tuyển dụng phù hợp theo ngành nghề, vị trí, địa điểm.</li>
+            <li>Nộp hồ sơ trực tuyến nhanh chóng, tiện lợi.</li>
+            <li>Chờ thông báo phỏng vấn hoặc các cập nhật từ nhà tuyển dụng.</li>
+        </ol>
+
+        <center><a href="javascript:history.back()" class="btn-back">← Quay lại</a></center>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

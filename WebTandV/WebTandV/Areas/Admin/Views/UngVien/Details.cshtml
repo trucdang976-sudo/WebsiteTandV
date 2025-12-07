@@ -1,0 +1,71 @@
+﻿
+@model WebTandV.Models.UNGVIEN
+
+@{
+    ViewBag.Title = "Chi tiết Ứng viên";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2>Thông tin chi tiết ứng viên</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Mã ứng viên</th>
+        <td>@Model.MaUV</td>
+    </tr>
+    <tr>
+        <th>Họ tên</th>
+        <td>@Model.HoTen</td>
+    </tr>
+    <tr>
+        <th>Email</th>
+        <td>@Model.Email</td>
+    </tr>
+    <tr>
+        <th>Số điện thoại</th>
+        <td>@Model.SDT</td>
+    </tr>
+    <tr>
+        <th>Địa chỉ</th>
+        <td>@Model.DiaChi</td>
+    </tr>
+    <tr>
+        <th>Ngày sinh</th>
+        <td>@Model.NgaySinh?.ToString("dd/MM/yyyy")</td>
+    </tr>
+    <tr>
+        <th>Giới tính</th>
+        <td>@Model.GioiTinh</td>
+    </tr>
+    <tr>
+        <th>Học vấn</th>
+        <td>@Model.HocVan</td>
+    </tr>
+    <tr>
+        <th>Kinh nghiệm</th>
+        <td>@Model.KinhNghiem</td>
+    </tr>
+    <tr>
+        <th>Kỹ năng</th>
+        <td>@Model.KyNang</td>
+    </tr>
+    <tr>
+        <th>File CV</th>
+        <td>
+            @if (!string.IsNullOrEmpty(Model.CV))
+            {
+                <a href="~/Uploads/CV/@Model.CV" target="_blank">Xem CV</a>
+            }
+            else
+            {
+                @:Không có
+            }
+        </td>
+    </tr>
+    <tr>
+        <th>Ngày tạo</th>
+        <td>@Model.NgayTao?.ToString("dd/MM/yyyy HH:mm")</td>
+    </tr>
+</table>
+
+<a href="@Url.Action("Index")" class="btn btn-secondary">Quay lại</a>

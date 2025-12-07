@@ -1,0 +1,72 @@
+﻿@model IEnumerable<WebTandV.Models.VIECLAM>
+
+@{
+    ViewBag.Title = "Lịch sử đăng tin";
+}
+
+<h2 class="mb-4 text-center">Lịch sử đăng tin</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">Bạn chưa đăng tin tuyển dụng nào.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle text-center" style="border-radius: 12px; overflow: hidden;">
+            <thead class="table-dark">
+                <tr>
+                    <th>Tiêu đề</th>
+                    <th>Ngành nghề</th>
+                    <th>Địa điểm</th>
+                    <th>Lương</th>
+                    <th>Yêu cầu</th>
+                    <th>Hạn nộp</th>
+                    <th>Ngày đăng</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var hanNopQua = item.HanNop.HasValue && item.HanNop.Value < DateTime.Today;
+                    <tr class="@(hanNopQua ? "table-danger" : "")">
+                        <td>@item.TieuDe</td>
+                        <td>@(item.CHUDE != null ? item.CHUDE.TenChuDe : "-")</td>
+                        <td>@item.DiaDiem</td>
+                        <td>@item.Luong</td>
+                        <td>@item.YeuCau</td>
+                        <td>
+                            @(item.HanNop.HasValue ? item.HanNop.Value.ToString("dd/MM/yyyy") : "-")
+                            @if (hanNopQua)
+                            {
+                                <span class="badge bg-danger ms-1">Đã hết hạn</span>
+                            }
+                        </td>
+                        <td>@(item.NgayDang.HasValue ? item.NgayDang.Value.ToString("dd/MM/yyyy") : "-")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<style>
+    h2 {
+        color: #343a40;
+    }
+
+    .table {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f1f1f1;
+    }
+
+    .badge {
+        font-size: 0.8rem;
+        vertical-align: middle;
+    }
+</style>

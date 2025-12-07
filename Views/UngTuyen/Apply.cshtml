@@ -1,0 +1,67 @@
+﻿@using WebTandV.Models
+@{
+    ViewBag.Title = "Ứng tuyển việc làm";
+    var viecLam = ViewBag.ViecLam as VIECLAM;
+    var ungTuyen = ViewBag.UngTuyen as UngTuyen;
+}
+
+<h2 class="mb-4">@viecLam.TieuDe</h2>
+
+<table class="table table-bordered w-50">
+    <tr>
+        <th>Công ty</th>
+        <td>@(viecLam.CONGTY != null ? viecLam.CONGTY.TenCT : "Không có công ty")</td>
+    </tr>
+    <tr>
+        <th>Địa điểm</th>
+        <td>@viecLam.DiaDiem</td>
+    </tr>
+    <tr>
+        <th>Lương</th>
+        <td>@viecLam.Luong</td>
+    </tr>
+    <tr>
+        <th>Hạn nộp</th>
+        <td>@(viecLam.HanNop.HasValue ? viecLam.HanNop.Value.ToString("dd/MM/yyyy") : "Không")</td>
+    </tr>
+    <tr>
+        <th>Ngày đăng</th>
+        <td>@(viecLam.NgayDang.HasValue ? viecLam.NgayDang.Value.ToString("dd/MM/yyyy") : "")</td>
+    </tr>
+    <tr>
+        <th>Trạng thái ứng tuyển</th>
+        <td>
+            @if (ungTuyen != null)
+            {
+                if (ungTuyen.TrangThai == TrangThaiEnum.DangDuyet)
+                {
+                    <span class="badge bg-warning text-dark">Đang duyệt</span>
+                }
+                else if (ungTuyen.TrangThai == TrangThaiEnum.ThongQua)
+                {
+                    <span class="badge bg-success">Thông qua</span>
+                }
+                else if (ungTuyen.TrangThai == TrangThaiEnum.TuChoi)
+                {
+                    <span class="badge bg-danger">Từ chối</span>
+                }
+            }
+            else
+            {
+                <span class="text-muted">Chưa ứng tuyển</span>
+            }
+        </td>
+    </tr>
+</table>
+
+@if (ungTuyen == null)
+{
+    <form action="@Url.Action("Apply", "UngTuyen")" method="post">
+        <input type="hidden" name="tinTuyenDungId" value="@viecLam.MaVL" />
+        <button type="submit" class="btn btn-success mt-3">Ứng tuyển</button>
+    </form>
+}
+else
+{
+    <p class="text-success font-weight-bold mt-3">Bạn đã ứng tuyển vị trí này.</p>
+}

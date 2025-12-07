@@ -1,0 +1,148 @@
+﻿@{
+    Layout = null;
+    string adminName = Session["AdminName"]?.ToString() ?? "Admin";
+    ViewBag.Title = ViewBag.Title ?? "Admin Panel";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            padding-top: 70px;
+        }
+
+        footer {
+            background-color: #343a40;
+            color: #ddd;
+            padding: 40px 0;
+        }
+
+            footer a {
+                color: #ddd;
+                text-decoration: none;
+            }
+
+                footer a:hover {
+                    color: #fff;
+                    text-decoration: underline;
+                }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="@Url.Action("Index", "Home", new { area = "Admin" })">Admin Panel</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbar" aria-controls="adminNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="adminNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="@Url.Action("Index", "Home", new { area = "Admin" })">Trang chủ</a>
+                    </li>
+                    <!-- Quản lý tài khoản -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Quản lý tài khoản</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="@Url.Action("DanhSachUngVien", "QuanLyTaiKhoan", new { area = "Admin" })">Xem ứng viên</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("DanhSachNhaTuyenDung", "QuanLyTaiKhoan", new { area = "Admin" })">Xem nhà tuyển dụng</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Quản lý thông tin -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Quản lý thông tin</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="@Url.Action("ThongTinUngVien", "QuanLyThongTin", new { area = "Admin" })">Thông tin ứng viên</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("ThongTinNhaTuyenDung", "QuanLyThongTin", new { area = "Admin" })">Thông tin nhà tuyển dụng</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Quản lý tin tức -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("DanhSachTinTuc", "QuanLyTinTuc", new { area = "Admin" })">Xem tin tức</a>
+                    </li>
+
+                    <!-- Quản lý dịch vụ -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Quản lý dịch vụ</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="@Url.Action("DanhSachDichVu", "QuanLyDichVu", new { area = "Admin" })">Danh sách dịch vụ</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("DanhSachMuaDichVu", "QuanLyDichVu", new { area = "Admin" })">Dịch vụ đã mua</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Thống kê -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Thống kê</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="@Url.Action("ThongKeTruyCap", "ThongKe", new { area = "Admin" })">Truy cập</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("ThongKeDanhGia", "ThongKe", new { area = "Admin" })">Đánh giá</a></li>
+                        </ul>
+                    </li>
+
+                </ul>
+
+                <span class="navbar-text text-white me-3">
+                    Xin chào, @adminName
+                </span>
+                <a class="btn btn-outline-light" href="@Url.Action("Logout", "Home", new { area = "Admin" })">Đăng xuất</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Nội dung chính -->
+    <div class="container my-4">
+        @RenderBody()
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5><strong>T&V</strong></h5>
+                    <ul class="list-unstyled">
+                        <li>Tuyển dụng nhân sự trực tuyến khu vực miền nam.</li>
+                        <li>Nhanh chóng, tiện lợi, đáp ứng nhu cầu cho ứng viên và nhà tuyển dụng.</li>
+                        <li>An toàn, bảo mật thông tin.</li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5><strong>Về chúng tôi</strong></h5>
+                    <ul class="list-unstyled">
+                        <li>@Html.ActionLink("Giới thiệu", "GioiThieu", "ThongTin", new { area = "" }, new { @class = "text-light" })</li>
+                        <li>@Html.ActionLink("Hướng dẫn sử dụng dịch vụ", "HuongDanSuDung", "ThongTin", new { area = "" }, new { @class = "text-light" })</li>
+                        <li>@Html.ActionLink("Chính sách bảo mật", "ChinhSachBaoMat", "ThongTin", new { area = "" }, new { @class = "text-light" })</li>
+                        <li>@Html.ActionLink("Điều khoản dịch vụ", "DieuKhoanDichVu", "ThongTin", new { area = "" }, new { @class = "text-light" })</li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5><strong>Liên hệ</strong></h5>
+                    <ul class="list-unstyled">
+                        <li>Email 1: 2324801030066@student.tdmu.edu.vn</li>
+                        <li>Email 2: 2324801030070@student.tdmu.edu.vn</li>
+                        <li>Email 3: 2324801030078@student.tdmu.edu.vn</li>
+                        <li>Địa chỉ: 06 Trần Văn Ơn, Phú Lợi, TP.HCM</li>
+                        <li>Thuộc trường Đại học Thủ Dầu Một</li>
+                        <li>Điện thoại: 0123456789</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center border-top pt-3 mt-3">
+                © 2025 - T&V Tuyển dụng nhân sự khu vực miền nam Việt Nam - Đồ án bởi Thiêm Trúc Vy ©
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

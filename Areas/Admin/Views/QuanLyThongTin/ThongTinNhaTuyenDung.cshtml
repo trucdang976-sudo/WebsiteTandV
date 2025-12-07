@@ -1,0 +1,86 @@
+﻿@model List<WebTandV.Models.UserModel>
+
+@{
+    ViewBag.Title = "Quản lý thông tin nhà tuyển dụng";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Tên đăng nhập</th>
+            <th>Tên công ty</th>
+            <th>Email</th>
+            <th>Số điện thoại</th>
+            <th>Ngày hoàn thành</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var nt in Model.Where(u => u.Role == "NhaTuyenDung"))
+        {
+            <tr>
+                <td>@nt.Username</td>
+                <td>@(!string.IsNullOrEmpty(nt.TenCongTy) ? nt.TenCongTy : "Chưa cập nhật")</td>
+                <td>@(!string.IsNullOrEmpty(nt.Email) ? nt.Email : "Chưa cập nhật")</td>
+                <td>@(!string.IsNullOrEmpty(nt.SoDienThoai) ? nt.SoDienThoai : "Chưa cập nhật")</td>
+                <td>@((nt.InfoCompletedDate.HasValue) ? nt.InfoCompletedDate.Value.ToString("dd/MM/yyyy") : "Chưa cập nhật")</td>
+                <td>
+                    @{
+                        var modalId = "viewModal_" + nt.Username.Replace(" ", "_");
+                    }
+                    <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#@modalId">Xem</button>
+                </td>
+            </tr>
+
+            <!-- Modal xem chi tiết -->
+            <div class="modal fade" id="@modalId" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered modal-lg">
+                    <div class="modal-content p-4">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Thông tin nhà tuyển dụng: @nt.Username</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <dl class="row">
+                                <dt class="col-sm-3">Tên công ty</dt>
+                                <dd class="col-sm-9">@(!string.IsNullOrEmpty(nt.TenCongTy) ? nt.TenCongTy : "Chưa cập nhật")</dd>
+
+                                <dt class="col-sm-3">Người điều hành</dt>
+                                <dd class="col-sm-9">@(!string.IsNullOrEmpty(nt.TenNguoiDieuHanh) ? nt.TenNguoiDieuHanh : "Chưa cập nhật")</dd>
+
+                                <dt class="col-sm-3">Địa chỉ trụ sở</dt>
+                                <dd class="col-sm-9">@(!string.IsNullOrEmpty(nt.DiaChiTruSo) ? nt.DiaChiTruSo : "Chưa cập nhật")</dd>
+
+                                <dt class="col-sm-3">Số chi nhánh</dt>
+                                <dd class="col-sm-9">@(!string.IsNullOrEmpty(nt.SoChiNhanh?.ToString()) ? nt.SoChiNhanh.ToString() : "Chưa cập nhật")</dd>
+
+                                <dt class="col-sm-3">Năm bắt đầu</dt>
+                                <dd class="col-sm-9">@(!string.IsNullOrEmpty(nt.NamBatDau?.ToString()) ? nt.NamBatDau.ToString() : "Chưa cập nhật")</dd>
+
+                                <dt class="col-sm-3">Mã số thuế</dt>
+                                <dd class="col-sm-9">@(!string.IsNullOrEmpty(nt.MaSoThue) ? nt.MaSoThue : "Chưa cập nhật")</dd>
+
+                                <dt class="col-sm-3">Email</dt>
+                                <dd class="col-sm-9">@(!string.IsNullOrEmpty(nt.Email) ? nt.Email : "Chưa cập nhật")</dd>
+
+                                <dt class="col-sm-3">Số điện thoại</dt>
+                                <dd class="col-sm-9">@(!string.IsNullOrEmpty(nt.SoDienThoai) ? nt.SoDienThoai : "Chưa cập nhật")</dd>
+
+                                <dt class="col-sm-3">Dịch vụ</dt>
+                                <dd class="col-sm-9">@(!string.IsNullOrEmpty(nt.DichVu) ? nt.DichVu : "Chưa cập nhật")</dd>
+
+                                <dt class="col-sm-3">Ngày hoàn thành</dt>
+                                <dd class="col-sm-9">@((nt.InfoCompletedDate.HasValue) ? nt.InfoCompletedDate.Value.ToString("dd/MM/yyyy") : "Chưa cập nhật")</dd>
+                            </dl>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </tbody>
+</table>

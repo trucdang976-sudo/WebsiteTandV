@@ -1,0 +1,101 @@
+﻿@model IEnumerable<WebTandV.Models.VIECLAM>
+
+@{
+    ViewBag.Title = "Danh sách tin tuyển dụng";
+
+    var sloc = ViewBag.SelectedLocation as string;
+    var ssal = ViewBag.SelectedSalary as string;
+    var sexp = ViewBag.SelectedExp as string;
+}
+
+<h2 class="mb-4">Danh sách tin tuyển dụng</h2>
+
+<form method="get" class="row mb-4">
+
+    <!-- Lọc theo địa điểm -->
+    <div class="col-md-4">
+        <label class="font-weight-bold">Địa điểm:</label>
+        <select name="location" class="form-control" onchange="this.form.submit()">
+            <option value="">Tất cả</option>
+            <option value="TP.HCM" @(sloc == "TP.HCM" ? "selected" : "")>TP.HCM</option>
+            <option value="Đồng Nai" @(sloc == "Đồng Nai" ? "selected" : "")>Đồng Nai</option>
+            <option value="Cần Thơ" @(sloc == "Cần Thơ" ? "selected" : "")>Cần Thơ</option>
+            <option value="Bình Dương" @(sloc == "Bình Dương" ? "selected" : "")>Bình Dương</option>
+            <option value="Vũng Tàu" @(sloc == "Vũng Tàu" ? "selected" : "")>Vũng Tàu</option>
+        </select>
+    </div>
+
+    <!-- Lọc theo lương -->
+    <div class="col-md-4">
+        <label class="font-weight-bold">Lương:</label>
+        <select name="salary" class="form-control" onchange="this.form.submit()">
+            <option value="">Tất cả</option>
+            <option value="5-10" @(ssal == "5-10" ? "selected" : "")>5 – 10 triệu</option>
+            <option value="10-20" @(ssal == "10-20" ? "selected" : "")>10 – 20 triệu</option>
+            <option value="20-30" @(ssal == "20-30" ? "selected" : "")>20 – 30 triệu</option>
+            <option value="30-40" @(ssal == "30-40" ? "selected" : "")>30 – 40 triệu</option>
+            <option value="40-50" @(ssal == "40-50" ? "selected" : "")>40 – 50 triệu</option>
+            <option value="50plus" @(ssal == "50plus" ? "selected" : "")>Trên 50 triệu</option>
+        </select>
+    </div>
+
+    <!-- Lọc theo kinh nghiệm -->
+    <div class="col-md-4">
+        <label class="font-weight-bold">Kinh nghiệm:</label>
+        <select name="exp" class="form-control" onchange="this.form.submit()">
+            <option value="">Tất cả</option>
+            <option value="1year" @(sexp == "1year" ? "selected" : "")>1 năm kinh nghiệm</option>
+            <option value="2year" @(sexp == "2year" ? "selected" : "")>2 năm kinh nghiệm</option>
+            <option value="2plus" @(sexp == "2plus" ? "selected" : "")>Trên 2 năm</option>
+            <option value="nokn" @(sexp == "nokn" ? "selected" : "")>Không yêu cầu kinh nghiệm</option>
+            <option value="other" @(sexp == "other" ? "selected" : "")>Chỉ tiêu khác</option>
+        </select>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped text-center">
+    <thead class="thead-dark">
+        <tr>
+            <th>Tiêu đề</th>
+            <th>Công ty</th>
+            <th>Địa điểm</th>
+            <th>Lương</th>
+            <th>Yêu cầu</th>
+            <th>Hạn nộp</th>
+            <th>Ngày đăng</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="7" class="text-danger font-weight-bold">
+                    Không tìm thấy tin tuyển dụng phù hợp.
+                </td>
+            </tr>
+        }
+        else
+        {
+            foreach (var job in Model)
+            {
+    <tr>
+        <td>@job.TieuDe</td>
+        <td>@(job.CONGTY != null ? job.CONGTY.TenCT : "Không có công ty")</td>
+        <td>@job.DiaDiem</td>
+        <td>@job.Luong</td>
+        <td>@job.YeuCau</td>
+        <td>@(job.HanNop.HasValue ? job.HanNop.Value.ToString("dd/MM/yyyy") : "Không")</td>
+        <td>@(job.NgayDang.HasValue ? job.NgayDang.Value.ToString("dd/MM/yyyy") : "")</td>
+        <!-- Nút ứng tuyển -->
+        <td>
+            <a href="@Url.Action("Apply", "ViecLam", new { id = job.MaVL })"
+               class="btn btn-success btn-sm">
+                Ứng tuyển
+            </a>
+        </td>
+    </tr>
+            }
+        }
+    </tbody>
+</table>

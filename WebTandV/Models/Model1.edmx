@@ -1,0 +1,427 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="websiteModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="CONGTY">
+          <Key>
+            <PropertyRef Name="MaCT" />
+          </Key>
+          <Property Name="MaCT" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenCT" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="DiaChi" Type="nvarchar" MaxLength="300" />
+          <Property Name="Email" Type="nvarchar" MaxLength="255" />
+          <Property Name="SDT" Type="varchar" MaxLength="20" />
+          <Property Name="Logo" Type="nvarchar" MaxLength="255" />
+          <Property Name="MoTa" Type="nvarchar(max)" />
+          <Property Name="Website" Type="nvarchar" MaxLength="255" />
+          <Property Name="LuotXem" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CHUDE">
+          <Key>
+            <PropertyRef Name="MaChuDe" />
+          </Key>
+          <Property Name="MaChuDe" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenChuDe" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="HinhAnh" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="NOPHOSO">
+          <Key>
+            <PropertyRef Name="MaNop" />
+          </Key>
+          <Property Name="MaNop" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MaUV" Type="int" Nullable="false" />
+          <Property Name="MaVL" Type="int" Nullable="false" />
+          <Property Name="NgayNop" Type="datetime" />
+          <Property Name="TrangThai" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="TINTUC">
+          <Key>
+            <PropertyRef Name="MaTin" />
+          </Key>
+          <Property Name="MaTin" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TieuDe" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="HinhAnh" Type="nvarchar" MaxLength="255" />
+          <Property Name="NoiDung" Type="nvarchar(max)" />
+          <Property Name="NgayDang" Type="datetime" />
+          <Property Name="LinkBaiViet" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="UNGVIEN">
+          <Key>
+            <PropertyRef Name="MaUV" />
+          </Key>
+          <Property Name="MaUV" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HoTen" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="SDT" Type="varchar" MaxLength="20" />
+          <Property Name="DiaChi" Type="nvarchar" MaxLength="255" />
+          <Property Name="NgaySinh" Type="date" />
+          <Property Name="GioiTinh" Type="nvarchar" MaxLength="10" />
+          <Property Name="HocVan" Type="nvarchar" MaxLength="255" />
+          <Property Name="KinhNghiem" Type="nvarchar(max)" />
+          <Property Name="KyNang" Type="nvarchar(max)" />
+          <Property Name="CV" Type="nvarchar" MaxLength="255" />
+          <Property Name="NgayTao" Type="datetime" />
+        </EntityType>
+        <EntityType Name="VIECLAM">
+          <Key>
+            <PropertyRef Name="MaVL" />
+          </Key>
+          <Property Name="MaVL" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TieuDe" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="MaCT" Type="int" Nullable="false" />
+          <Property Name="MaChuDe" Type="int" Nullable="false" />
+          <Property Name="DiaDiem" Type="nvarchar" MaxLength="255" />
+          <Property Name="Luong" Type="nvarchar" MaxLength="100" />
+          <Property Name="Mota" Type="nvarchar(max)" />
+          <Property Name="YeuCau" Type="nvarchar(max)" />
+          <Property Name="HanNop" Type="date" />
+          <Property Name="NgayDang" Type="datetime" />
+          <Property Name="IsHot" Type="bit" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_NOPHOSO_UNGVIEN">
+          <End Role="UNGVIEN" Type="Self.UNGVIEN" Multiplicity="1" />
+          <End Role="NOPHOSO" Type="Self.NOPHOSO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UNGVIEN">
+              <PropertyRef Name="MaUV" />
+            </Principal>
+            <Dependent Role="NOPHOSO">
+              <PropertyRef Name="MaUV" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NOPHOSO_VIECLAM">
+          <End Role="VIECLAM" Type="Self.VIECLAM" Multiplicity="1" />
+          <End Role="NOPHOSO" Type="Self.NOPHOSO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VIECLAM">
+              <PropertyRef Name="MaVL" />
+            </Principal>
+            <Dependent Role="NOPHOSO">
+              <PropertyRef Name="MaVL" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VIECLAM_CONGTY">
+          <End Role="CONGTY" Type="Self.CONGTY" Multiplicity="1" />
+          <End Role="VIECLAM" Type="Self.VIECLAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONGTY">
+              <PropertyRef Name="MaCT" />
+            </Principal>
+            <Dependent Role="VIECLAM">
+              <PropertyRef Name="MaCT" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VIECLAM_CHUDE">
+          <End Role="CHUDE" Type="Self.CHUDE" Multiplicity="1" />
+          <End Role="VIECLAM" Type="Self.VIECLAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CHUDE">
+              <PropertyRef Name="MaChuDe" />
+            </Principal>
+            <Dependent Role="VIECLAM">
+              <PropertyRef Name="MaChuDe" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="websiteModelStoreContainer">
+          <EntitySet Name="CONGTY" EntityType="Self.CONGTY" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CHUDE" EntityType="Self.CHUDE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NOPHOSO" EntityType="Self.NOPHOSO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TINTUC" EntityType="Self.TINTUC" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UNGVIEN" EntityType="Self.UNGVIEN" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VIECLAM" EntityType="Self.VIECLAM" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_NOPHOSO_UNGVIEN" Association="Self.FK_NOPHOSO_UNGVIEN">
+            <End Role="UNGVIEN" EntitySet="UNGVIEN" />
+            <End Role="NOPHOSO" EntitySet="NOPHOSO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NOPHOSO_VIECLAM" Association="Self.FK_NOPHOSO_VIECLAM">
+            <End Role="VIECLAM" EntitySet="VIECLAM" />
+            <End Role="NOPHOSO" EntitySet="NOPHOSO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VIECLAM_CONGTY" Association="Self.FK_VIECLAM_CONGTY">
+            <End Role="CONGTY" EntitySet="CONGTY" />
+            <End Role="VIECLAM" EntitySet="VIECLAM" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VIECLAM_CHUDE" Association="Self.FK_VIECLAM_CHUDE">
+            <End Role="CHUDE" EntitySet="CHUDE" />
+            <End Role="VIECLAM" EntitySet="VIECLAM" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="websiteModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="CONGTY">
+          <Key>
+            <PropertyRef Name="MaCT" />
+          </Key>
+          <Property Name="MaCT" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenCT" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DiaChi" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="SDT" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Logo" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="MoTa" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="LuotXem" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="VIECLAM" Relationship="Self.FK_VIECLAM_CONGTY" FromRole="CONGTY" ToRole="VIECLAM" />
+          <Property Name="Website" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="CHUDE">
+          <Key>
+            <PropertyRef Name="MaChuDe" />
+          </Key>
+          <Property Name="MaChuDe" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenChuDe" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="VIECLAM" Relationship="Self.FK_VIECLAM_CHUDE" FromRole="CHUDE" ToRole="VIECLAM" />
+          <Property Name="HinhAnh" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="NOPHOSO">
+          <Key>
+            <PropertyRef Name="MaNop" />
+          </Key>
+          <Property Name="MaNop" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MaUV" Type="Int32" Nullable="false" />
+          <Property Name="MaVL" Type="Int32" Nullable="false" />
+          <Property Name="NgayNop" Type="DateTime" Precision="3" />
+          <Property Name="TrangThai" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="UNGVIEN" Relationship="Self.FK_NOPHOSO_UNGVIEN" FromRole="NOPHOSO" ToRole="UNGVIEN" />
+          <NavigationProperty Name="VIECLAM" Relationship="Self.FK_NOPHOSO_VIECLAM" FromRole="NOPHOSO" ToRole="VIECLAM" />
+        </EntityType>
+        <EntityType Name="TINTUC">
+          <Key>
+            <PropertyRef Name="MaTin" />
+          </Key>
+          <Property Name="MaTin" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TieuDe" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="HinhAnh" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="NoiDung" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="NgayDang" Type="DateTime" Precision="3" />
+          <Property Name="LinkBaiViet" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="UNGVIEN">
+          <Key>
+            <PropertyRef Name="MaUV" />
+          </Key>
+          <Property Name="MaUV" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HoTen" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SDT" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="DiaChi" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="NgaySinh" Type="DateTime" Precision="0" />
+          <Property Name="GioiTinh" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="HocVan" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="KinhNghiem" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="KyNang" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CV" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="NgayTao" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="NOPHOSO" Relationship="Self.FK_NOPHOSO_UNGVIEN" FromRole="UNGVIEN" ToRole="NOPHOSO" />
+        </EntityType>
+        <EntityType Name="VIECLAM">
+          <Key>
+            <PropertyRef Name="MaVL" />
+          </Key>
+          <Property Name="MaVL" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TieuDe" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MaCT" Type="Int32" Nullable="false" />
+          <Property Name="MaChuDe" Type="Int32" Nullable="false" />
+          <Property Name="DiaDiem" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Luong" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Mota" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="YeuCau" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="HanNop" Type="DateTime" Precision="0" />
+          <Property Name="NgayDang" Type="DateTime" Precision="3" />
+          <Property Name="IsHot" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="CONGTY" Relationship="Self.FK_VIECLAM_CONGTY" FromRole="VIECLAM" ToRole="CONGTY" />
+          <NavigationProperty Name="CHUDE" Relationship="Self.FK_VIECLAM_CHUDE" FromRole="VIECLAM" ToRole="CHUDE" />
+          <NavigationProperty Name="NOPHOSO" Relationship="Self.FK_NOPHOSO_VIECLAM" FromRole="VIECLAM" ToRole="NOPHOSO" />
+        </EntityType>
+        <Association Name="FK_VIECLAM_CONGTY">
+          <End Role="CONGTY" Type="Self.CONGTY" Multiplicity="1" />
+          <End Role="VIECLAM" Type="Self.VIECLAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONGTY">
+              <PropertyRef Name="MaCT" />
+            </Principal>
+            <Dependent Role="VIECLAM">
+              <PropertyRef Name="MaCT" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VIECLAM_CHUDE">
+          <End Role="CHUDE" Type="Self.CHUDE" Multiplicity="1" />
+          <End Role="VIECLAM" Type="Self.VIECLAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CHUDE">
+              <PropertyRef Name="MaChuDe" />
+            </Principal>
+            <Dependent Role="VIECLAM">
+              <PropertyRef Name="MaChuDe" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NOPHOSO_UNGVIEN">
+          <End Role="UNGVIEN" Type="Self.UNGVIEN" Multiplicity="1" />
+          <End Role="NOPHOSO" Type="Self.NOPHOSO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UNGVIEN">
+              <PropertyRef Name="MaUV" />
+            </Principal>
+            <Dependent Role="NOPHOSO">
+              <PropertyRef Name="MaUV" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NOPHOSO_VIECLAM">
+          <End Role="VIECLAM" Type="Self.VIECLAM" Multiplicity="1" />
+          <End Role="NOPHOSO" Type="Self.NOPHOSO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VIECLAM">
+              <PropertyRef Name="MaVL" />
+            </Principal>
+            <Dependent Role="NOPHOSO">
+              <PropertyRef Name="MaVL" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="websiteEntities2" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CONGTY" EntityType="Self.CONGTY" />
+          <EntitySet Name="CHUDE" EntityType="Self.CHUDE" />
+          <EntitySet Name="NOPHOSO" EntityType="Self.NOPHOSO" />
+          <EntitySet Name="TINTUC" EntityType="Self.TINTUC" />
+          <EntitySet Name="UNGVIEN" EntityType="Self.UNGVIEN" />
+          <EntitySet Name="VIECLAM" EntityType="Self.VIECLAM" />
+          <AssociationSet Name="FK_VIECLAM_CONGTY" Association="Self.FK_VIECLAM_CONGTY">
+            <End Role="CONGTY" EntitySet="CONGTY" />
+            <End Role="VIECLAM" EntitySet="VIECLAM" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VIECLAM_CHUDE" Association="Self.FK_VIECLAM_CHUDE">
+            <End Role="CHUDE" EntitySet="CHUDE" />
+            <End Role="VIECLAM" EntitySet="VIECLAM" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NOPHOSO_UNGVIEN" Association="Self.FK_NOPHOSO_UNGVIEN">
+            <End Role="UNGVIEN" EntitySet="UNGVIEN" />
+            <End Role="NOPHOSO" EntitySet="NOPHOSO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NOPHOSO_VIECLAM" Association="Self.FK_NOPHOSO_VIECLAM">
+            <End Role="VIECLAM" EntitySet="VIECLAM" />
+            <End Role="NOPHOSO" EntitySet="NOPHOSO" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="websiteModelStoreContainer" CdmEntityContainer="websiteEntities2">
+          <EntitySetMapping Name="CONGTY">
+            <EntityTypeMapping TypeName="websiteModel.CONGTY">
+              <MappingFragment StoreEntitySet="CONGTY">
+                <ScalarProperty Name="Website" ColumnName="Website" />
+                <ScalarProperty Name="MaCT" ColumnName="MaCT" />
+                <ScalarProperty Name="TenCT" ColumnName="TenCT" />
+                <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="SDT" ColumnName="SDT" />
+                <ScalarProperty Name="Logo" ColumnName="Logo" />
+                <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+                <ScalarProperty Name="LuotXem" ColumnName="LuotXem" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CHUDE">
+            <EntityTypeMapping TypeName="websiteModel.CHUDE">
+              <MappingFragment StoreEntitySet="CHUDE">
+                <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+                <ScalarProperty Name="MaChuDe" ColumnName="MaChuDe" />
+                <ScalarProperty Name="TenChuDe" ColumnName="TenChuDe" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NOPHOSO">
+            <EntityTypeMapping TypeName="websiteModel.NOPHOSO">
+              <MappingFragment StoreEntitySet="NOPHOSO">
+                <ScalarProperty Name="MaNop" ColumnName="MaNop" />
+                <ScalarProperty Name="MaUV" ColumnName="MaUV" />
+                <ScalarProperty Name="MaVL" ColumnName="MaVL" />
+                <ScalarProperty Name="NgayNop" ColumnName="NgayNop" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TINTUC">
+            <EntityTypeMapping TypeName="websiteModel.TINTUC">
+              <MappingFragment StoreEntitySet="TINTUC">
+                <ScalarProperty Name="LinkBaiViet" ColumnName="LinkBaiViet" />
+                <ScalarProperty Name="MaTin" ColumnName="MaTin" />
+                <ScalarProperty Name="TieuDe" ColumnName="TieuDe" />
+                <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+                <ScalarProperty Name="NoiDung" ColumnName="NoiDung" />
+                <ScalarProperty Name="NgayDang" ColumnName="NgayDang" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UNGVIEN">
+            <EntityTypeMapping TypeName="websiteModel.UNGVIEN">
+              <MappingFragment StoreEntitySet="UNGVIEN">
+                <ScalarProperty Name="MaUV" ColumnName="MaUV" />
+                <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="SDT" ColumnName="SDT" />
+                <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+                <ScalarProperty Name="NgaySinh" ColumnName="NgaySinh" />
+                <ScalarProperty Name="GioiTinh" ColumnName="GioiTinh" />
+                <ScalarProperty Name="HocVan" ColumnName="HocVan" />
+                <ScalarProperty Name="KinhNghiem" ColumnName="KinhNghiem" />
+                <ScalarProperty Name="KyNang" ColumnName="KyNang" />
+                <ScalarProperty Name="CV" ColumnName="CV" />
+                <ScalarProperty Name="NgayTao" ColumnName="NgayTao" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VIECLAM">
+            <EntityTypeMapping TypeName="websiteModel.VIECLAM">
+              <MappingFragment StoreEntitySet="VIECLAM">
+                <ScalarProperty Name="MaVL" ColumnName="MaVL" />
+                <ScalarProperty Name="TieuDe" ColumnName="TieuDe" />
+                <ScalarProperty Name="MaCT" ColumnName="MaCT" />
+                <ScalarProperty Name="MaChuDe" ColumnName="MaChuDe" />
+                <ScalarProperty Name="DiaDiem" ColumnName="DiaDiem" />
+                <ScalarProperty Name="Luong" ColumnName="Luong" />
+                <ScalarProperty Name="Mota" ColumnName="Mota" />
+                <ScalarProperty Name="YeuCau" ColumnName="YeuCau" />
+                <ScalarProperty Name="HanNop" ColumnName="HanNop" />
+                <ScalarProperty Name="NgayDang" ColumnName="NgayDang" />
+                <ScalarProperty Name="IsHot" ColumnName="IsHot" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

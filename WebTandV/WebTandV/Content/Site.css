@@ -1,0 +1,255 @@
+﻿/* =======================================================
+   ALERT NỔI GIỮA TRANG
+   ======================================================= */
+.alert-fixed-center {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1050;
+    min-width: 320px;
+    max-width: 90vw;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+/* Dropdown menu tài khoản căn phải */
+.navbar-nav .dropdown-menu-end {
+    right: 0;
+    left: auto;
+}
+
+/* Căn lại chút padding form logout */
+form.logout-form {
+    margin: 0;
+    padding: 0.5rem 1rem;
+}
+
+/* Marquee chạy chữ */
+.marquee {
+    background-color: #f8f9fa;
+    overflow: hidden;
+    white-space: nowrap;
+    box-sizing: border-box;
+    padding: 5px 0;
+}
+
+    .marquee span {
+        display: inline-block;
+        padding-left: 100%;
+        animation: marquee 15s linear infinite;
+    }
+
+@keyframes marquee {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(-100%, 0);
+    }
+}
+
+/* =======================================================
+   SLIDER – KHÓA CHIỀU CAO KHÔNG CHO PHÓNG TO
+   ======================================================= */
+#mainSlider,
+#mainSlider .carousel-inner,
+#mainSlider .carousel-item {
+    height: 20px !important;
+    max-height: 20px !important;
+    overflow: hidden !important;
+}
+
+    #mainSlider img {
+        height: 20px !important;
+        width: 100% !important;
+        object-fit: cover !important;
+        object-position: center !important;
+        display: block !important;
+    }
+
+.carousel-item {
+    min-height: 0 !important;
+}
+
+/* Đảm bảo input và label đều khoảng cách hợp lý */
+.modal-content form .form-label {
+    font-weight: 600;
+    color: #333;
+}
+
+.modal-content form input.form-control {
+    border-radius: 0.3rem;
+    border: 1px solid #ced4da;
+    padding: 10px 12px;
+    font-size: 1rem;
+    transition: border-color 0.2s ease-in-out;
+}
+
+    .modal-content form input.form-control:focus {
+        border-color: #0d6efd; /* Bootstrap primary color */
+        box-shadow: 0 0 5px rgba(13, 110, 253, 0.5);
+        outline: none;
+    }
+
+/* Khoảng cách giữa các nhóm form */
+.modal-content form .mb-3, .modal-content form .mb-4 {
+    margin-bottom: 1.25rem;
+}
+
+/* Nút bấm */
+.modal-content form button.btn {
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 10px 0;
+    border-radius: 0.4rem;
+}
+
+/* Liên kết chuyển đổi đăng nhập/đăng ký */
+.modal-content form small a {
+    text-decoration: none;
+    font-weight: 600;
+}
+
+    .modal-content form small a:hover {
+        text-decoration: underline;
+    }
+
+/* Giữ modal vừa vặn */
+.modal-dialog.modal-md {
+    max-width: 400px;
+}
+
+/* =======================================================
+   CARD – FIX ĐỀU KÍCH THƯỚC LIST, HÌNH KHÔNG LỆCH NHAU
+   ======================================================= */
+
+/* Fix hình ảnh: giữ cùng chiều cao */
+.card-img-top {
+    height: 160px !important; /* bạn có thể giảm xuống 140 hoặc 120 nếu muốn nhỏ hơn */
+    width: 100%;
+    object-fit: cover;
+}
+
+/* Card luôn stretch theo chiều cao cột */
+.card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Body giãn đều phần còn lại */
+.card-body {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Tiêu đề: giữ 2 dòng đều, không lệch */
+.card-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 48px; /* đảm bảo đều */
+}
+
+/* Mô tả: giữ 2 dòng đều */
+.card p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 40px;
+}
+
+/* Mỗi col là flex → card cao bằng nhau */
+.row > div[class*='col-'] {
+    display: flex;
+}
+
+    /* Đảm bảo card 100% chiều cao */
+    .row > div[class*='col-'] .card {
+        flex: 1;
+    }
+
+/* =======================================================
+   LAYOUT – FORM – CÁC FIX KHÁC
+   ======================================================= */
+
+.body-content {
+    margin-top: 15px;
+    padding: 0 15px;
+}
+
+/* Tránh chữ bị cắt trong dl-horizontal */
+.dl-horizontal dt {
+    white-space: normal;
+}
+
+/* Giới hạn input cho đẹp */
+input, select, textarea {
+    max-width: 280px;
+}
+
+/* Footer 3 cột đều bằng nhau */
+.footer-row {
+    display: flex;
+    gap: 20px; /* khoảng cách đều giữa các cột */
+}
+
+.footer-col {
+    background: transparent;
+    padding: 10px;
+    flex: 1; /* 3 cột chia đều 100% */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    /* Ép chiều cao đều */
+    height: 100%;
+}
+
+    /* Đảm bảo ul không bị kéo dài bất thường */
+    .footer-col ul {
+        margin: 0;
+        padding-left: 18px;
+    }
+
+    /* Căn lại chữ */
+    .footer-col h5 {
+        margin-bottom: 10px;
+    }
+
+/* CSS cho bảng modal thành ô vuông, các ô đều nhau */
+.info-table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    table-layout: fixed;
+}
+
+    .info-table th,
+    .info-table td {
+        width: 90px; /* Chiều rộng cố định */
+        height: 90px; /* Chiều cao cố định tạo thành ô vuông */
+        text-align: center;
+        vertical-align: middle;
+        padding: 8px;
+        box-sizing: border-box;
+        border: 1px solid #ddd;
+        overflow-wrap: break-word; /* Ngắt từ khi quá dài */
+        word-wrap: break-word;
+        word-break: break-word;
+        white-space: normal;
+        font-size: 14px;
+    }
+
+/* Responsive: Khi màn hình nhỏ thì cho cuộn ngang */
+@media (max-width: 576px) {
+    .info-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}

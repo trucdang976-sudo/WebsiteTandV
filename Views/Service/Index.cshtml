@@ -1,0 +1,35 @@
+﻿@model IEnumerable<WebTandV.Models.DICHVU>
+
+@{
+    ViewBag.Title = "Dịch vụ";
+
+    // Xác định role hiện tại
+    string role = Session["UserRole"] as string ?? "UngVien";
+}
+
+<h3>Các gói dịch vụ</h3>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Tên gói</th>
+            <th>Mô tả</th>
+            <th>Giá</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var price = role == "NhaTuyenDung" ? item.GiaNhaTuyenDung : item.GiaUngVien;
+            <tr>
+                <td>@item.TenGoi</td>
+                <td>@item.MoTa</td>
+                <td>@price.ToString("N0") VNĐ</td>
+                <td>
+                    <a href="@Url.Action("Buy", "Service", new { id = item.MaDichVu })" class="btn btn-primary">Mua gói</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

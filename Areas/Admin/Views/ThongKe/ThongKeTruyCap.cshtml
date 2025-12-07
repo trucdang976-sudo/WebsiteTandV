@@ -1,0 +1,46 @@
+﻿@model List<WebTandV.Models.VisitLog>
+
+@{
+    ViewBag.Title = "Thống kê truy cập";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div class="mb-3">
+    <strong>Tổng số lượt truy cập: @Model.Count</strong>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>STT</th>
+            <th>Thời gian truy cập</th>
+            <th>Địa chỉ IP</th>
+            <th>Thiết bị / Trình duyệt</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            int stt = 1;
+            foreach (var log in Model.OrderByDescending(v => v.AccessTime))
+            {
+                <tr>
+                    <td>@stt</td>
+                    <td>@log.AccessTime.ToString("HH:mm:ss dd/MM/yyyy")</td>
+                    <td>@log.IPAddress</td>
+                    <td>@log.UserAgent</td>
+                </tr>
+                stt++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center">Chưa có dữ liệu truy cập</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="@Url.Action("Index", "Home", new { area = "Admin" })" class="btn btn-primary mt-3">← Quay lại trang quản trị</a>
